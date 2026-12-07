@@ -93,20 +93,7 @@ Why? Because coding agents are trained to be *helpful coders*, not *disciplined 
 
 ---
 
-## 🏛️ How It Works: 3-Layer Progressive Disclosure
-
-Dumping a 330,000-character book into `CLAUDE.md` or `.cursorrules` destroys context windows, degrades attention, and violates copyright.
-
-`experience-engine` follows the open **[Agent Skills Standard](https://agentskills.io/)** using **3-layer progressive disclosure** — zero copyrighted prose, near-zero idle token footprint, maximum domain precision when triggered:
-
-```mermaid
-flowchart LR
-    A["L0 · Always-On Metadata<br/>(~120 tokens)<br/>name + bilingual triggers"] -->|Task matches game design| B["L1 · SKILL.md Constitution<br/>Core Causal Pipeline<br/>6 Workflows · 5 Iron Laws"]
-    B -->|Loads ONLY 1–2 relevant sheets| C["L2 · 10 Modular Playbooks<br/>references/01..10.md<br/>Models · Math · Checklists"]
-    C --> D["Actionable Output<br/>Emotional Anchor · Explicit Tradeoffs<br/>Minimal Greybox Verification Plan"]
-```
-
-### The 5 Iron Laws Enforced on Your Agent
+## 🏛️ The 5 Iron Laws Enforced on Your Agent
 
 Every time `experience-engine` activates, your agent is bound by five mandatory engineering rules:
 1. **Anchor Every Verdict in Emotion** — Trace every mechanic or numeric edit to the exact **Human Value** shifted, emotion triggered, and impact on **Flow**.
@@ -114,27 +101,6 @@ Every time `experience-engine` activates, your agent is bound by five mandatory 
 3. **Preserve Canonical Bilingual Terminology** — Uses exact industry concepts inline (e.g., *Emergent Elegance*, *Emotional Misattribution*, *Yomi*, *Value Curve*, *Dependency Stack*, *Premature Production*).
 4. **Separate Feeling from Confabulation** — Applies the **Emotional Black Box** rule when reading user/tester feedback: trust *what* players felt, distrust *why* they claim they felt it.
 5. **Map ≠ Territory** — Treats every design principle as a falsifiable hypothesis and ends with the **cheapest, fastest greybox or playtest verification step**.
-
----
-
-## 📚 The 10 Design Law Modules (`references/`)
-
-Covers all **3 Parts / 17 Chapters + Prologue & Epilogue** of *Designing Games* — structured for instant machine routing and human reading:
-
-| Module | Book Coverage | Key Frameworks, Math & Tools |
-| :--- | :--- | :--- |
-| **`01-experience-engine.md`** | Part 1 & Ch. 1 | Mechanics → Events → Human Values → Emotions, Emotional Black Box & Misattribution, **12 Basic Triggers**, Fiction Layer, 2D Emotion Space, Flow, **Two-Factor Immersion Formula** |
-| **`02-elegance-and-skill.md`** | Part 2 & Ch. 2–3 | Elegance Ratio, Emergent Elegance, **9 Smelling Elegance Heuristics**, *SC2* Predator vs. Hellion, Skill Range, **5 Range Levers** (Reinvention, Elastic Challenge, Stealth Training, Emotional Sustenance, Difficulty), Failure Traps |
-| **`03-story-and-agency.md`** | Ch. 4 | **4 Narrative Tools** (Hard/Soft Script, World Narrative, Emergent Story), Apophenia/Labeling/Abstraction/Records, 6 Story Topologies (anti-$2^n$ branching), **Desk-Jumping 4-Tier Fixes**, *Fallout 3* Breakdown |
-| **`04-decisions-and-balance.md`** | Ch. 5–6 | Feeling the Future, AI Predictability, **Information Starvation vs. Overload**, 4 Info-Hiding Vectors, Fictional Ambiguity & Meta-Info, Leaky Teacup Flow, **Fairness vs. Depth**, Degenerate Strategies, **5 Balancing Methods** |
-| **`05-multiplayer-and-yomi.md`** | Ch. 7 | Atomic **Payoff Matrices**, Nash Equilibrium Hierarchy, 3-Way RPS & 2×2 Matching Pennies, Mixed-Strategy Intuition, **5 Yomi Fuzzy Boundaries**, **High-Lethality Law**, Griefing & Skill Disparity Triage |
-| **`06-motivation-and-interface.md`** | Ch. 8–9 | **Dopamine (Wanting ≠ Liking)**, 6 Reinforcement Schedules (FR/VR/FI/VI/DRL/DRH) + Layered/Emergent, Extrinsic Crowding-Out, **Player's Remorse**, Metaphor Vocabulary, Visual Hierarchy, Diverse Redundancy, Indirect Control, **3–4 Frame Latency & 60fps Feel** |
-| **`07-market-and-positioning.md`** | Ch. 10 | Design Purpose Constraints, Winner-Take-All & **Matthew Effect**, Innovator's Dilemma, Untapped Segments, **Value Curves**, **Tall Thin Spike vs. Short Wide Stump**, Confirmation Bias & Expectation Setting |
-| **`08-iteration-and-knowledge.md`** | Part 3 & Ch. 11–13 | Borrowed/Innate Assumptions (Halo, Loss Aversion, WYSIATI), **5 Planning Horizon Laws**, 5 Overplanning Biases (**90% Confidence ≈ 30% Reality**), Silent **Playtesting Protocol**, Greyboxing vs. Premature Production, **9 Knowledge Cards**, **Dependency Stack ($p^n$)** & Core Gameplay Subtractive Test |
-| **`09-team-decisions-and-values.md`** | Ch. 14–17 & Ending | Taylorism vs. **Distributed Cognition**, Natural Authority & **Communicating Intent**, Why Extrinsic Bonuses Fail, **Studio Climate Payoff Matrix**, Fear vs. Love, Rubber Chicken & **Progress Principle**, **8 Decision Effects Framework**, 4 Core Values |
-| **`10-diagnostic-checklists.md`** | All 6 Workflows | Ready-to-run audit rubrics for Concept, Mechanics/Feel, Story/Agency, PvP Balance, Monetization Ethics, and Production Process |
-
-> **Language Note**: The reference playbooks are written in Chinese with all original English terminology preserved inline. Modern LLMs (Claude, GPT/Codex, Gemini) read them natively and automatically respond in English when you prompt in English! *(PRs for a pure-English mirror of `references/` are warmly welcome.)*
 
 ---
 
