@@ -1,244 +1,121 @@
 <div align="center">
 
-<img src="./assets/banner.jpg" alt="体验引擎 — 后游戏开发时代的 AI Agent 游戏设计宪法" width="100%" />
+<img src="./assets/banner.jpg" alt="体验引擎 — 后游戏开发时代的 AI Agent 游戏开发设计宪法" width="100%" />
 
 # EXPERIENCE ENGINE · 体验引擎
 
-### 后游戏开发时代，为 AI Agent 制定的游戏开发设计宪法
+**后游戏开发时代，为 AI Agent 制定的游戏开发设计宪法**
 
-*让任意编程 Agent 进化为具备系统思维与权衡意识的游戏总监 —— 深度提炼自 Tynan Sylvester 经典著作《体验引擎：游戏设计全景探秘》（**Designing Games**）。*
-
-<p>
-  <a href="./README.md"><strong>English</strong></a> ·
-  <a href="./README.zh-CN.md"><strong>简体中文</strong></a>
-</p>
-
-<p>
-  <a href="https://github.com/Justin-sky/experience-engine-skill/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-0ea5e9?style=flat-square" alt="License: MIT" /></a>
-  <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/Standard-Agent%20Skills-f59e0b?style=flat-square" alt="Agent Skills Standard" /></a>
-  <img src="https://img.shields.io/badge/Agents-40%2B%20主流工具兼容-10b981?style=flat-square" alt="40+ Agents Supported" />
-  <img src="https://img.shields.io/badge/架构-3层渐进式披露-6366f1?style=flat-square" alt="Progressive Disclosure" />
-  <img src="https://img.shields.io/badge/知识覆盖-全书17章%20%E2%86%92%2010份手册-ec4899?style=flat-square" alt="17 Chapters to 10 Playbooks" />
-</p>
+[English](./README.md) · [简体中文](./README.zh-CN.md) · [直接查验 `SKILL.md`](./skills/experience-engine/SKILL.md)
 
 </div>
 
----
-
-## ⚡ 一句话安装
-
-原生兼容 **Claude Code**、**Cursor**、**OpenAI Codex**、**Google Antigravity**、**Gemini CLI**、**Windsurf**、**GitHub Copilot**、**Cline**、**Roo Code**、**OpenCode**、**Trae**、**Kiro** 等 **40+ 主流 Agent**：
-
 ```bash
 npx skills add Justin-sky/experience-engine-skill -g --all
 ```
 
-> 需要项目级安装、Claude Code 原生插件市场或无 Node 零依赖脚本？请直接查看 [全平台安装方式](#-全平台安装方式)。
+---
+
+## 为什么需要这份设计宪法
+
+在**后游戏开发时代**，AI 编程 Agent 已经可以在一个下午搭出可运行的 Unity / Godot / Unreal / WebGL 原型。**代码不再稀缺，设计判断力与体验工程成了真正的瓶颈。**
+
+没有约束的编程 Agent 只会迎合你、追求“把看起来酷的功能写编译通过”，并系统性地把游戏带进死胡同：
+- 不断纵容加功能，把项目堆成拼不过任何竞品的**“又短又宽的矮树桩”**；
+- 在核心玩法连一次灰盒测试都没通过前，就催你陷入**早产型创作（Premature Production）**；
+- 孤立地给单张数值表加减 10%，完全看不到**纯纳什均衡塌缩**、**策略退化**、**心流断层**与 **183ms 输入延迟**；
+- 面对策划评审，只吐出“增强打击感、丰富策略深度、测试微调”这类毫无用处的正确废话。
+
+**这不是又一个“请你扮演资深游戏策划”的水货提示词壳子。**  
+本仓库将《环世界》作者 Tynan Sylvester 的 ***Designing Games***（《体验引擎：游戏设计全景探秘》）全书 17 章深度重构为 **10 份高密度工程法则手册**，强迫 AI Agent 用明确的定量模型、反直觉定律与显式权衡来审视你的每一行设计决策。
 
 ---
 
-## 🧭 为什么需要它：后游戏开发时代的新瓶颈
+## 硬货直览：`references/` 里到底装了什么？
 
-**当代码生成变得廉价，真正稀缺的不再是“写出来”，而是“设计对”。**
+以下每一条均已结构化沉淀在对应参考文档中，欢迎直接点击链接查验原始深度：
 
-在**后游戏开发时代（The Post-Game-Dev Era）**，AI 编程 Agent 已经可以在一个下午搭出可运行的 Unity / Godot / Unreal / WebGL 原型。Shader、状态机、寻路算法和 UI 脚手架不再是壁垒。
+### 1. 层叠不确定性数学与构建顺序（[`08-iteration-and-knowledge.md`](./skills/experience-engine/references/08-iteration-and-knowledge.md)）
+- **返工概率公式**：依赖链会以指数级放大上层不确定性（$P_{\text{顶层不变}} = p^n$）。一个 5 层深度的原创依赖堆栈，哪怕每层有 30% 确定性，顶层最终不推翻的概率只有 **$0.3^5 = 0.2\%$**（即使保守续作每层 80%，也仅剩 **$33\%$**）。
+- **乐观偏差校准律**：实证估算测验表明，未经校验的 **90% 设计师自信 ≈ 30% 真实可行概率**。
+- **剧本象征纠偏**：与电影剧本等价的**不是 GDD**，而是**可玩灰盒原型**（人脑无法在纸面上推演规则 × 玩家的涌现交互）。
+- **核心玩法减法测试**：狠心砍掉 95% 以上的外围特性直到游戏刚好失去体验，恢复最后一项，先用灰盒打牢这 3–5 个底座再逐层上叠。
 
-**但 95% 由 AI 辅助制作的游戏，依然在诞生那一刻就死于空洞、臃肿与平庸。**
+### 2. 用几何形态与交互面量化“优雅”（[`02-elegance-and-skill.md`](./skills/experience-engine/references/02-elegance-and-skill.md)）
+- **《星际争霸 2》掠夺者 vs. 恶火**：拆解暴雪为何砍掉纸面酷炫的雷电机械虎（`1.0s` 近战 + 圆形 AOE → “冲进去祈祷”），却保留平淡的恶火（中程窄直线 + 偏慢的 `2.5s` 冷却窗口 → 解锁 **Kiting 边打边跑**、穿串 vs. 散阵包夹、高地与隔墙掩护）。
+- **隐形内容税排雷**：识别**“20 英尺火箭靴”陷阱**（原型爽翻天，量产期逼迫关卡策划删光所有低屋顶并贴满空气墙）与**子系统规模不匹配**（对比《万智牌》`7手牌 / 20生命 / 3-10法力`的完美 1:1 转换 vs. 步兵混搭千磅轰炸机的割裂）。
 
-原因很简单：默认 AI Agent 被训练成**“讨好用户的写码助手”**，而不是**“对玩家体验负责的严格策划”**。如果没有一套明确写入系统级规范的**游戏开发设计宪法**，AI Agent 会兴高采烈地顺着你的每一次冲动，把项目一步步推入深坑：
+### 3. 博弈论、混合策略与心理战（Yomi）工程（[`05-multiplayer-and-yomi.md`](./skills/experience-engine/references/05-multiplayer-and-yomi.md)）
+- **砍掉臃肿克制网**：所有无纯纳什均衡骨架都归约于**对称 3 元石头剪子布**或**非对称 2×2 猜硬币**（如《星际 2》TvZ `{陆战队员, 攻城坦克} × {爆虫, 异龙}`）。强行扩成 5 元“石头剪子布蜥蜴斯波克”**零深度增量**，只增加记忆税。
+- **混合均衡等期望律**：在混合纳什均衡点上，所有有效选项的期望收益严格相等（足球点球实证：59.7% 踢擅长侧 / 40.3% 踢弱侧 → 锁定 74.0% 恒定进球率）。
+- **高致命性定律（The Lethality Law）**：高致命性（1–2 枪毙命）把胜负抉择推向**视线受阻之时**，催生极深 **Yomi 心理战**；低致命性（25 枪才死）让偷袭贬值，退化为照面后的纯瞄准比拼。
+- **Yomi 5 大模糊边界**：连续策略配比、随局势跳变的复杂收益、人脑非随机偏差、获取/阻断/欺骗信息手段、单场交火 ≤4 人的空间隔离。
 
-| 研发致命陷阱 | 默认编程 Agent 的表现 | 挂载 `experience-engine` 后的 Agent |
+### 4. 信息平衡、输入延迟管道与隐形平衡术（[`04`](./skills/experience-engine/references/04-decisions-and-balance.md) · [`06`](./skills/experience-engine/references/06-motivation-and-interface.md)）
+- **零改机制修复失衡**：《现代战争 2》心跳传感器原本毁掉潜行紧张感——不改一条底层机制，仅加**两条信息限制**（忍者技能免疫 + 3.5 秒脉冲间隔）即盘活全场心理博弈。
+- **4 级多重渲染管道延迟**：`第 0 帧输入 → 第 1 帧 CPU → 第 2 帧 GPU → 第 3 帧显示` + ~50ms 电视延迟 = **30fps 下高达 183ms**（逼玩家提前近 1/5 秒预判开枪），对照卡马克 **60fps 仅剩 1/3 单帧算力**的真实取舍。
+- **隐形平衡秘技**：《光环》在**不改一点伤害数值**的情况下，仅靠**关闭狙击枪不开镜时的瞄准辅助**，无感根治近战盲狙过强。
+- **多巴胺（想要）≠ 快乐（喜欢）**：基于左旋多巴与贝里奇实验，拆解 FR/VR/FI/VI/DRL/DRH 六类强化程序、**尘封时刻**、外在奖励挤出效应与**玩家悔恨感**。
+
+### 5. 情感黑盒、价值曲线与 8 维复杂决策（[`01`](./skills/experience-engine/references/01-experience-engine.md) · [`07`](./skills/experience-engine/references/07-market-and-positioning.md) · [`09`](./skills/experience-engine/references/09-team-decisions-and-values.md)）
+- **测试反馈拆解律（卡普兰奴吊桥 4 倍情感错位）**：永远把测试者反馈一分为二——**相信原始情绪感受**，**怀疑口头归因解释**。
+- **沉浸三步公式（情绪二因论）**：`心流 + 机制激发的原始生理唤醒 + 虚构层认知重打标 = 沉浸`。
+- **竞争价值铁律**：只有你做到**全市场第一或完全无竞争**的价值轴才能驱动销量（《生化奇兵》新辟双轴、1 人开发的《盖瑞模组》靠单根尖钉卖出 100 万+ 份）。
+- **8 大决策效应矩阵**：临近封版做跨学科大改前，同步核算设计、开发成本、不成熟负担、重大故障风险、流程负担、政治效应、文化效应与决策成本——优先用 1 天低风险信息探针压缩未知。
+
+---
+
+## 默认 AI vs. 挂载 `experience-engine`（实战评审对比）
+
+**Prompt**：“评审我设计的一个高速近战机械单位：冲进怪群后以自身为圆心释放圆形电击波 AOE。”
+
+| ❌ 默认编程 Agent | ✅ 受 `experience-engine` 约束的 Agent |
+| :--- | :--- |
+| “听起来非常炫酷、打击感十足！建议配上华丽的闪电粒子特效和屏幕震动，冲进去时加个临时护盾防暴毙，通过测试微调半径伤害，再加 3 个进阶分支增加策略深度。” | **1. 几何形态与优雅诊断（掠夺者 vs. 恶火）**：自身圆形近战 AOE 极易沦为“冲进怪群祈祷”的纯数值碰撞，丧失走位、地形与友军掩护协同。建议对比**中程窄直线/扇形 + 刻意拉长的 2.5s 冷却窗口**，解锁 Kiting 边打边跑、穿串 vs. 散阵包夹与高地输出。<br>**2. 平衡耦合预警**：加护盾是治标不治本的补丁，会引发职责重叠。应**锁死核心幻想**、改调次要代价旋钮。<br>**3. 严防早产型创作**：先不做任何特效，花 **1 小时在白盒里跑 3 轮静默观察对比测试**，先验证走位微情感再写 Shader。 |
+
+---
+
+## 10 份原始法则手册直达索引（点击直接查验）
+
+全部专题手册位于 [`skills/experience-engine/references/`](./skills/experience-engine/references/)，无废话注水，欢迎直接点开审查：
+
+| 手册文件 | 覆盖章节 | 核心硬核内容 |
 | :--- | :--- | :--- |
-| **机制评审** | “很酷的想法！建议加炫酷闪电特效、调高伤害，再加个护盾防暴毙。” | 直接用 **9 条优雅法则** 与《星际争霸 2》**掠夺者 vs. 恶火**几何模型排雷，砍掉职责重叠，绝不纵容纸面酷炫。 |
-| **立项与定位** | 把热门游戏卖点全塞进一份方案，拼出一个拼不过任何竞品的**“又短又宽的矮树桩”**。 | 绘制竞品**价值曲线（Value Curve）**，强制打穿 1–2 个无竞争的**“又高又细的钉子”**，执行 **95% 核心玩法减法测试**。 |
-| **PvP 与数值平衡** | 孤立微调单张表（`攻击 +10% / 血量 -10%`），按住葫芦浮起瓢。 | 构建原子级**收益矩阵**、消灭单一**纯纳什均衡**，注入 **Yomi 心理战 5 大模糊边界**与高致命性（TTK）节奏。 |
-| **叙事与玩家代理权** | 写出 $2^n$ 爆炸的分支对话树，动不动锁操作播长过场。 | 用**软脚本**、**世界性故事**与**浮现故事**护住心流；用目标对齐与世界观去桌根治**跳桌行为（Desk-Jumping）**。 |
-| **排期与迭代流程** | 吐出 200 页瀑布流 GDD，第一天就催你上高精度美术（**早产型创作**）。 | 量化**依赖堆栈层叠不确定性（$0.3^5 = 0.2\%$）**，死守**灰盒纪律**，产出静默观察 **Playtesting 测试协议**。 |
-| **留存与商业伦理** | 堆砌打卡式每日任务与焦虑诱导抽卡。 | 严格区分**多巴胺（想要）**与**真实满足（喜欢）**，警惕外在奖励挤出内在热爱与**玩家悔恨感（Player's Remorse）**。 |
-
-> **第一性公理**：游戏不是电影、不是小说、也不是特性清单——游戏是**制造体验的人工系统（Experience Engine）**，一切代码与美术的唯一产出都必须落脚到玩家大脑中的真实情感。
-
----
-
-## 🔍 真实效果对比：普通 AI vs. 受宪法约束的 AI
-
-**测试 Prompt**：“我正在设计一个高速近战机械单位，冲进怪群后以自身为圆心释放圆形电击波 AOE，帮我评审这个设计。”
-
-<table>
-<tr>
-<th width="45%">❌ 默认 AI Agent</th>
-<th width="55%">✅ 挂载 <code>experience-engine</code> 后</th>
-</tr>
-<tr>
-<td valign="top">
-
-“这个单位听起来非常炫酷、打击感十足！建议你可以：
-- 配上华丽的闪电粒子特效和屏幕震动增强爽感；
-- 冲进去时加一个临时护盾防止暴毙；
-- 通过测试微调电击波伤害和半径；
-- 考虑加 3 个进阶分支提升策略深度。”
-
-*（结果：迎合纸面幻想、膨胀复杂度、诱发早产型美术投入。）*
-
-</td>
-<td valign="top">
-
-1. **优雅与几何形态诊断（《星际争霸 2》掠夺者 vs. 恶火）**：以自身为圆心的近战 AOE 极易沦为“冲进怪群祈祷”的纯数值碰撞，彻底丧失走位、地形与友军掩护协同。建议对照**中程窄直线/扇形 + 刻意拉长的 2.5s 冷却窗口**，立刻释放边打边跑（Kiting）、穿串 vs. 散阵包夹的巨大涌现空间。
-2. **平衡与耦合预警**：顺手加护盾是治标不治本的补丁，会引发职责重叠与非线性耦合。应先**锁死核心幻想**，再动次要代价旋钮。
-3. **1 小时灰盒实验（严禁先做特效）**：用白盒方块对比两种几何形态，完成 3 轮静默观察测试，先验证走位微情感再写一行 Shader。
-
-</td>
-</tr>
-</table>
+| [`01-experience-engine.md`](./skills/experience-engine/references/01-experience-engine.md) | 第 1 部分 & 第 1 章 | 间接因果链、人类价值、情感黑盒与错位、12 大基本情感触发器、虚构 vs. 机制、2D 情感空间、心流、情绪二因论沉浸 |
+| [`02-elegance-and-skill.md`](./skills/experience-engine/references/02-elegance-and-skill.md) | 第 2 部分 & 第 2–3 章 | 优雅公式、浮现的优雅、9 条嗅出优雅启发法、掠夺者 vs. 恶火、技巧范围、5 大延伸杠杆、失败陷阱 |
+| [`03-story-and-agency.md`](./skills/experience-engine/references/03-story-and-agency.md) | 第 4 章 | 硬脚本/软脚本/世界性故事/浮现故事、妄想/标识/抽象/记录/解说、6 种故事拓扑、跳桌四级解法、《辐射 3》解剖 |
+| [`04-decisions-and-balance.md`](./skills/experience-engine/references/04-decisions-and-balance.md) | 第 5–6 章 | 感受未来、AI 可预测性、信息匮乏 vs. 过剩、隐藏信息 4 法、虚构歧义与游戏超信息、漏水茶杯心流、公平 vs. 深度、策略退化、5 大平衡方法 |
+| [`05-multiplayer-and-yomi.md`](./skills/experience-engine/references/05-multiplayer-and-yomi.md) | 第 7 章 | 收益矩阵、纳什均衡三级阶梯、3 元 RPS 与 2×2 猜硬币、混合策略等期望律、Yomi 5 大模糊边界、高致命性定律、破坏行为与技巧差异 |
+| [`06-motivation-and-interface.md`](./skills/experience-engine/references/06-motivation-and-interface.md) | 第 8–9 章 | 想要 vs. 喜欢、6 类强化程序 + 叠加/浮现、外在奖励挤出效应、玩家悔恨感、象征词汇表、视觉层次、可变冗余、间接控制、输入手感与 3–4 帧延迟 |
+| [`07-market-and-positioning.md`](./skills/experience-engine/references/07-market-and-positioning.md) | 第 10 章 | 设计目的约束、赢家通吃与马太效应、创新者困境、价值曲线、又高又细的钉子 vs. 矮树桩、证实偏见与预期设定 |
+| [`08-iteration-and-knowledge.md`](./skills/experience-engine/references/08-iteration-and-knowledge.md) | 第 3 部分 & 第 11–13 章 | 借鉴/天生假设、规划周期 5 铁律、5 大过度规划偏差（90%→30%）、静默 Playtest 协议、灰盒与早产型创作、9 张知识卡、依赖堆栈（$p^n$）与核心玩法减法 |
+| [`09-team-decisions-and-values.md`](./skills/experience-engine/references/09-team-decisions-and-values.md) | 第 14–17 章 & 结束语 | 泰勒制 vs. 分布式思维、自然权利与沟通意图、团队风气收益矩阵、畏惧 vs. 热爱、橡皮鸡与进步原则、8 大决策效应矩阵、四大核心价值 |
+| [`10-diagnostic-checklists.md`](./skills/experience-engine/references/10-diagnostic-checklists.md) | 6 大实战工作流 | 立项定位、核心手感、叙事代理权、多人平衡、商业化伦理、研发流程即用型体检清单 |
 
 ---
 
-## 🏛️ 架构原理：3 层渐进式披露（Progressive Disclosure）
+## 强制写入 AI Agent 的 5 条设计铁律
 
-把 33 万字全书直接塞进 `CLAUDE.md` 或 `.cursorrules`，只会撑爆上下文、稀释注意力并触碰版权红线。
-
-本仓库严格遵循开放的 **[Agent Skills 标准](https://agentskills.io/)**，**零原书逐字正文与插图**，采用极轻量的 **3 层渐进式加载架构**：
-
-```mermaid
-flowchart LR
-    A["L0 · 常驻极轻元信息<br/>(~120 tokens)<br/>name + 中英双语触发语义"] -->|命中游戏设计/研发任务| B["L1 · SKILL.md 宪法与路由<br/>体验引擎因果链<br/>6 大工作流 · 5 条铁律"]
-    B -->|仅按需读取 1–2 份专题| C["L2 · 10 份模块实战手册<br/>references/01..10.md<br/>模型 · 公式 · 检查清单"]
-    C --> D["高信号工程输出<br/>锚定玩家情感 · 显式权衡代价<br/>附 1 小时最小灰盒验证实验"]
-```
-
-### 强制写入 AI Agent 的 5 条设计宪法
-
-每次 `experience-engine` 激活，Agent 都必须遵守以下五条硬纪律：
-1. **以情感为终极锚点**：任何机制或数值建议都必须明确指出它改变了哪项**人类价值（Human Value）**、触发何种具体情感、对**心流**产生何种影响。
-2. **显式摊牌权衡代价（Tradeoffs）**：不存在零代价神招——每条建议必须同步揭示其隐性税（认知负荷、研发成本、平衡耦合、虚构冲突或团队政治效应）。
-3. **保留中英双语标准术语**：精准使用行业通用概念（如 `浮现的优雅（Emergent Elegance）`、`情感错位（Emotional Misattribution）`、`心理战（Yomi）`、`价值曲线（Value Curve）`、`依赖堆栈（Dependency Stack）`、`早产型创作（Premature Production）`）。
-4. **剥离情感黑盒与事后脑补**：分析玩家或测试反馈时，强制拆分“原始情绪感受（可信）”与“口头归因理由（高度怀疑）”。
-5. **模型是地图而非真理**：明确标出待验证假设，并永远附上**成本最低、周期最短的灰盒验证或静默测试方案**。
+定义于 [`SKILL.md`](./skills/experience-engine/SKILL.md) —— 每次激活后，Agent 的任何评审或设计提案都必须遵守：
+1. **锚定情感**：明确指出改动影响了哪项**人类价值**、激发了何种微情感、对**心流**产生何种作用。
+2. **摊牌权衡**：逐条声明建议的隐性代价（认知负荷、开发成本、平衡耦合、虚构冲突或团队政治效应）。
+3. **保留标准术语**：精准保留中英双语核心概念，绝不稀释成含糊大白话。
+4. **剥离情感错位**：审查玩家/测试反馈时，强制区分“真实情绪”与“事后脑补理由”。
+5. **落脚最小验证**：把一切原则视为待证假设，结尾必须给出成本最低的灰盒或观察验证方案。
 
 ---
 
-## 📚 10 大专题设计法则手册（`references/`）
+## 6 条现在就能用来拷问你项目的实战 Prompt
 
-完整覆盖《体验引擎》**三大篇 17 章 + 导论与结束语**，既供 AI 按需路由，也适合人类开发者随时翻查：
-
-| 专题模块 | 对应原书章节 | 核心模型、公式与诊断工具 |
-| :--- | :--- | :--- |
-| **`01-experience-engine.md`** | 第 1 部分 & 第 1 章 | 机制→事件→人类价值→情感因果链、情感黑盒与错位、**12 大基本情感触发器**、虚构层、2D 情感空间、心流、**情绪二因论沉浸三步公式** |
-| **`02-elegance-and-skill.md`** | 第 2 部分 & 第 2–3 章 | 优雅公式、浮现的优雅、**9 条嗅出优雅启发法**、掠夺者 vs. 恶火、技巧范围、**5 大延伸杠杆**（自我再造/弹性挑战/无感训练/情感维持/难度）、失败陷阱 |
-| **`03-story-and-agency.md`** | 第 4 章 | **四大叙事工具**（硬脚本/软脚本/世界性故事/浮现故事）、妄想/标识/抽象/记录/解说、6 种故事拓扑（防 $2^n$ 爆炸）、**跳桌四级解法**、《辐射 3》解剖 |
-| **`04-decisions-and-balance.md`** | 第 5–6 章 | 感受未来、AI 可预测性、**信息匮乏 vs. 过剩**、隐藏信息 4 法、虚构歧义与游戏超信息、漏水茶杯心流、**公平 vs. 深度平衡**、策略退化、**5 大平衡方法** |
-| **`05-multiplayer-and-yomi.md`** | 第 7 章 | 原子级**收益矩阵**、纳什均衡三级阶梯、3 元 RPS 与 2×2 猜硬币、混合策略直觉律、**心理战（Yomi）5 大模糊边界**、**高致命性定律**、破坏行为与技巧差异对策 |
-| **`06-motivation-and-interface.md`** | 第 8–9 章 | **多巴胺（想要≠喜欢）**、6 类强化程序（FR/VR/FI/VI/DRL/DRH）与叠加/浮现、外在奖励挤出效应、**玩家悔恨感**、象征词汇表、视觉层次、可变冗余、间接控制、**3–4 帧延迟与 60fps 手感** |
-| **`07-market-and-positioning.md`** | 第 10 章 | 设计目的约束、赢家通吃与**马太效应**、创新者困境、蓝海细分市场、**价值曲线（Value Curve）**、**又高又细的钉子 vs. 矮树桩**、证实偏见与预期设定 |
-| **`08-iteration-and-knowledge.md`** | 第 3 部分 & 第 11–13 章 | 借鉴/天生假设（光环/损失厌恶/WYSIATI）、**规划周期 5 铁律**、5 大过度规划偏差（**90% 自信 ≈ 30% 实测成功**）、静默 **Playtesting 协议**、灰盒与早产型创作、**9 张知识卡片**、**依赖堆栈（$p^n$）**与核心玩法减法 |
-| **`09-team-decisions-and-values.md`** | 第 14–17 章 & 结束语 | 泰勒制 vs. **分布式思维**、自然权利与**沟通意图**、外在奖励 4 大失效、**团队风气收益矩阵**、畏惧 vs. 热爱、橡皮鸡与**进步原则**、**8 大决策效应矩阵**、四大核心价值 |
-| **`10-diagnostic-checklists.md`** | 全部 6 大工作流 | 立项定位、核心手感、叙事代理权、多人平衡、商业化伦理、研发流程即用型体检清单 |
+- **立项与砍需求**：“用体验引擎方法给这款肉鸽卡牌画竞品价值曲线（对标杀戮尖塔和小丑牌），砍掉矮树桩功能，做 95% 核心玩法减法测试，并拆出带 $p^n$ 层叠风险的依赖堆栈。”
+- **优雅与 HUD 审计**：“用 9 条优雅法则审这 4 个技能——排查职责重叠、规模不匹配和 20 英尺火箭靴式关卡限制；再审战斗 HUD 的灰盒转美术噪声与同指操作互斥。”
+- **叙事与跳桌治理**：“我们的 RPG 分支对话成本失控，玩家还总在严肃剧情时乱搞（跳桌）。请用四大叙事工具、故事聚合拓扑和动机对齐四级解法重构。”
+- **PvP 与心理战**：“把我们这 4 个阵营克制写成原子级收益矩阵，消除任何单一纯纳什均衡，注入 3 条 Yomi 模糊边界，并评估当前 TTK 是否支撑心理战。”
+- **留存与伦理体检**：“审计这套每日任务、掉宝和赛季通行证，排查固定比例尘封时刻、外在奖励挤出内在乐趣，以及玩家悔恨感风险。”
+- **封版危机决策**：“距封版只剩 3 周，测试出前期速度药水能绕背无伤戏耍旗舰 Boss，但市场已经官宣了。用 8 大决策效应矩阵评估各方案，并设计 1 天低风险信息探针。”
 
 ---
 
-## 🎯 6 条即复制即用的实战 Prompt
+## 开源协议与致谢
 
-装好后无需记任何指令，直接在你的 AI Agent 中发问即可自动触发：
-
-<details open>
-<summary><strong>1. 新游立项与竞争定位审计</strong></summary>
-
-> “用体验引擎的方法帮我给这款肉鸽卡牌画竞品**价值曲线（Value Curve）**，锁定 1–2 个无竞争的‘又高又细的钉子’，狠心砍掉‘矮树桩’冗余功能，做**核心玩法减法测试**，并拆出带层叠不确定性（$p^n$）估算的**依赖堆栈**。”
-
-</details>
-
-<details>
-<summary><strong>2. 核心机制优雅度与战斗手感体检</strong></summary>
-
-> “用 **9 条优雅法则** 审计这 4 个主角技能，排查职责重叠、规模不匹配与‘20 英尺火箭靴’式关卡限制陷阱；再检查战斗 HUD 的灰盒转美术噪声、动态视觉层次和同指操作互斥。”
-
-</details>
-
-<details>
-<summary><strong>3. 叙事结构重构与跳桌治理</strong></summary>
-
-> “我们的 RPG 分支剧情制作量已经爆炸，玩家还总在严肃简报时搞破坏（跳桌）。请用**四大叙事工具**、**故事聚合拓扑**与**动机对齐四级解法**帮我重构这套关卡叙事。”
-
-</details>
-
-<details>
-<summary><strong>4. PvP 博弈论建模与心理战（Yomi）设计</strong></summary>
-
-> “把我们这 4 个阵营的核心克制写成原子级**收益矩阵**，核查是否存在单一纯纳什均衡；再围绕信息获取/阻断/欺骗与连续配比注入至少 3 条 **Yomi 模糊边界**，并评估当前 TTK 是否匹配心理战目标。”
-
-</details>
-
-<details>
-<summary><strong>5. 留存激励循环与设计伦理审查</strong></summary>
-
-> “审计我们这套每日任务、抽卡掉落和赛季通行证：排查固定比例**尘封时刻**、**外在奖励挤出内在探索乐趣**，以及让玩家停下来就涌现**玩家悔恨感**的设计风险。”
-
-</details>
-
-<details>
-<summary><strong>6. 灰盒测试协议与封版前危机决策</strong></summary>
-
-> “距离封版只剩 3 周，测试发现前期支线的速度药水可以绕背无伤戏耍旗舰 Boss，但市场部门已经官宣了该道具。请用 **8 大决策效应矩阵** 评估全部备选方案，并制定 1 天低成本信息探针计划。”
-
-</details>
-
----
-
-## 🚀 全平台安装方式
-
-### 1. 全平台通用一键安装（推荐，支持 40+ 主流 Agent）
-
-```bash
-# 全局安装到本机所有已检测到的主流 Agent
-npx skills add Justin-sky/experience-engine-skill -g --all
-
-# 仅安装到指定 Agent（全局）
-npx skills add Justin-sky/experience-engine-skill -g -a claude-code cursor codex antigravity gemini-cli
-
-# 仅安装到当前游戏项目目录（.agents/skills/experience-engine）
-npx skills add Justin-sky/experience-engine-skill
-
-# 仅预览仓库内的 Skill 而不安装
-npx skills add Justin-sky/experience-engine-skill --list
-```
-
-### 2. Claude Code 原生插件市场安装
-
-```text
-/plugin marketplace add Justin-sky/experience-engine-skill
-/plugin install experience-engine@experience-engine-marketplace
-```
-
-### 3. Google Antigravity 原生插件安装
-
-```bash
-git clone https://github.com/Justin-sky/experience-engine-skill.git ~/.gemini/config/plugins/experience-engine
-```
-
-### 4. 无 Node.js 环境零依赖脚本
-
-```bash
-# macOS / Linux（自动检测本机已装 Agent，支持 --all 或 --project 参数）
-git clone https://github.com/Justin-sky/experience-engine-skill.git && ./experience-engine-skill/scripts/install.sh
-
-# Windows PowerShell
-git clone https://github.com/Justin-sky/experience-engine-skill.git; .\experience-engine-skill\scripts\install.ps1
-```
-
----
-
-## 🤝 共建与路线图
-
-- [ ] 补充纯英文镜像版 `references/01..10.md`，方便海外开发者不借助 Agent 直接阅读
-- [ ] 增补引擎实战扩展模板（Unity / Godot / Unreal 灰盒与埋点遥测规范）
-- [ ] 收集社区真实独立游戏案例，用《体验引擎》标尺做公开复盘
-
-欢迎提交 Issue / PR！如果这套设计宪法帮你的 AI Agent 少踩了一次过度规划、早产型创作或数值崩盘的坑，欢迎点一颗 **⭐ Star**，让更多后游戏开发时代的独立开发者与 AI 创作者看到它！
-
----
-
-## 📜 致谢与版权声明
-
-- **开源协议**：[MIT](./LICENSE)
-- **思想致敬**：基于 Tynan Sylvester 著作 *Designing Games: A Guide to Engineering Experiences*（中文版《体验引擎：游戏设计全景探秘》，秦彬译）原创提炼重构。
-- **合规声明**：本仓库 **100% 为原创提炼的结构化方法论、诊断清单与安装脚本**，不含任何原书逐字正文与原书插图。强烈推荐购买并阅读原著！
+[MIT License](./LICENSE)。基于 Tynan Sylvester 所著 *Designing Games: A Guide to Engineering Experiences*（中文版《体验引擎：游戏设计全景探秘》，秦彬译）原创提炼重构。**零原书逐字正文与插图**，纯结构化设计定律、数学模型与诊断清单，请支持购买正版原著。
