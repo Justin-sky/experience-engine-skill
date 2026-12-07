@@ -15,11 +15,6 @@
 npx skills add Justin-sky/experience-engine-skill -g --all
 ```
 
-> **私有仓库提示**：因为本仓库为 Private 仓库，请先确保本机已通过 GitHub CLI 登录（`gh auth login && gh auth setup-git`）或已配置 SSH Key。如果使用 SSH，也可直接运行：
-> ```bash
-> npx skills add git@github.com:Justin-sky/experience-engine-skill.git -g --all
-> ```
-
 #### 按需指定特定 Agent 或项目级安装
 
 ```bash
