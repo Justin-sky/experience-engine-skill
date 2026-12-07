@@ -1,118 +1,247 @@
-# Experience Engine Skill（《体验引擎》游戏设计 AI Agent Skill）
+<div align="center">
 
-> 将 Tynan Sylvester 经典游戏设计著作《体验引擎：游戏设计全景探秘》（*Designing Games: A Guide to Engineering Experiences*）全书三大篇 17 章（含第 3 部分导论与结束语）提炼为**跨平台、渐进式加载的实战游戏设计 Agent Skill**。
->
-> 遵循 [Agent Skills 开放标准](https://agentskills.io/)，支持 **一句话安装** 到 Claude Code、Cursor、OpenAI Codex、Google Antigravity、Gemini CLI、Windsurf、GitHub Copilot、Cline、Roo Code、OpenCode 等所有主流 AI Agent。
+<img src="./assets/banner.jpg" alt="Experience Engine — Game Design Constitution for AI Agents" width="100%" />
+
+# EXPERIENCE ENGINE
+
+### The Game Design Constitution for AI Agents in the Post-Game-Dev Era
+
+*Turn any coding agent into a ruthless, systems-thinking Game Director — grounded in Tynan Sylvester's **Designing Games** (《体验引擎》).*
+
+<p>
+  <a href="./README.md"><strong>English</strong></a> ·
+  <a href="./README.zh-CN.md"><strong>简体中文</strong></a>
+</p>
+
+<p>
+  <a href="https://github.com/Justin-sky/experience-engine-skill/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-0ea5e9?style=flat-square" alt="License: MIT" /></a>
+  <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/Standard-Agent%20Skills-f59e0b?style=flat-square" alt="Agent Skills Standard" /></a>
+  <img src="https://img.shields.io/badge/Agents-40%2B%20Supported-10b981?style=flat-square" alt="40+ Agents Supported" />
+  <img src="https://img.shields.io/badge/Architecture-Progressive%20Disclosure-6366f1?style=flat-square" alt="Progressive Disclosure" />
+  <img src="https://img.shields.io/badge/Coverage-17%20Chapters%20%E2%86%92%2010%20Playbooks-ec4899?style=flat-square" alt="17 Chapters to 10 Playbooks" />
+</p>
+
+</div>
 
 ---
 
-## 一句话安装（One-Line Install）
+## ⚡ Install in One Line
 
-### 方式一：全平台通用一键安装（推荐，支持 40+ 主流 Agent）
+Works natively across **Claude Code**, **Cursor**, **OpenAI Codex**, **Google Antigravity**, **Gemini CLI**, **Windsurf**, **GitHub Copilot**, **Cline**, **Roo Code**, **OpenCode**, **Trae**, **Kiro**, and **40+ agents**:
 
 ```bash
-# 全局安装到本机所有已检测到的主流 Agent（Claude Code / Cursor / Codex / Antigravity / Gemini CLI / Windsurf / Copilot 等）
 npx skills add Justin-sky/experience-engine-skill -g --all
 ```
 
-#### 按需指定特定 Agent 或项目级安装
-
-```bash
-# 仅安装到当前项目目录（如 .agents/skills/experience-engine）
-npx skills add Justin-sky/experience-engine-skill
-
-# 仅安装到指定 Agent（全局）
-npx skills add Justin-sky/experience-engine-skill -g -a claude-code cursor codex antigravity gemini-cli
-
-# 仅预览仓库内的 Skill 而不安装
-npx skills add Justin-sky/experience-engine-skill --list
-```
+> Want project-local scope or specific agents? Jump to [All Installation Methods](#-all-installation-methods).
 
 ---
 
-### 方式二：Claude Code 原生插件市场安装
+## 🧭 Why This Exists: The Post-Game-Dev Era
 
-在 Claude Code 会话中运行：
+**Code is now cheap. Design judgment is the new bottleneck.**
 
+In the **Post-Game-Dev Era**, AI coding agents can scaffold a playable Unity, Godot, Unreal, or WebGL prototype in an afternoon. Shaders, state machines, pathfinding, and UI boilerplate are no longer the hard part.
+
+**Yet 95% of AI-built games still feel hollow, bloated, or dead on arrival.**
+
+Why? Because coding agents are trained to be *helpful coders*, not *disciplined game designers*. Without an explicit **Game Design Constitution**, an AI agent will cheerfully agree with every idea and lead your project straight into fatal traps:
+
+| Failure Mode | Default Coding Agent | Agent Governed by `experience-engine` |
+| :--- | :--- | :--- |
+| **Mechanic Critique** | *"Cool idea! Tune the damage, add flashy VFX, and give it a shield."* | Audits against **9 Elegance Heuristics** & *SC2* **Predator vs. Hellion** spatial geometry; cuts role overlap before a line of VFX is written. |
+| **Scope & Positioning** | Bolts every popular genre feature together into a **"Short Wide Stump"** that loses to every incumbent. | Plots a competitive **Value Curve**, forces a **"Tall Thin Spike"** on 1–2 uncontested values, and runs the **95% Core Gameplay Subtractive Test**. |
+| **PvP & Balance** | Tweaks isolated numbers (`+10% ATK / -10% HP`) blindly. | Maps atomic **Payoff Matrices**, eliminates single pure **Nash Equilibria**, and engineers **5 Yomi Fuzzy Boundaries** & High-Lethality timing. |
+| **Narrative & Agency** | Writes bloated $2^n$ branching dialogue trees and locks controls during cutscenes. | Replaces flow-breaking cutscenes with **Soft Scripting**, **World Narrative**, & **Emergent Story**; solves **Desk-Jumping** via goal alignment. |
+| **Production & Iteration** | Generates 200-page waterfall GDDs and polishes assets on day 1 (**Premature Production**). | Computes **Dependency Stack** cascading risk ($0.3^5 = 0.2\%$), enforces **Greybox Discipline**, and writes silent **Playtesting Protocols**. |
+| **Retention & Ethics** | Suggests manipulative daily chores and Skinner-box paywalls. | Separates **Dopamine (Wanting)** from **Fulfillment (Liking)**, prevents extrinsic crowding-out, and flags **Player's Remorse**. |
+
+> **Core Axiom**: A game is not a movie, a novel, or a feature checklist — it is an **Experience Engine** whose sole output is human emotion.
+
+---
+
+## 🔍 Real Before / After: Seeing the Constitution in Action
+
+**Prompt**: *"I'm designing a fast melee mech unit that dives into enemy swarms and triggers a self-centered circular electric shockwave. Review it."*
+
+<table>
+<tr>
+<th width="46%">❌ Default AI Agent</th>
+<th width="54%">✅ AI Agent + <code>experience-engine</code></th>
+</tr>
+<tr>
+<td valign="top">
+
+"That sounds awesome and impactful! To make it feel even better:
+- Add bright lightning particle effects and screen shake.
+- Give it a temporary shield when diving in so it doesn't die instantly.
+- Balance its AoE radius and damage through playtesting.
+- Consider adding 3 upgrade variants for more strategic depth."
+
+*(Result: Validates paper fantasy, inflates complexity, triggers premature VFX work.)*
+
+</td>
+<td valign="top">
+
+1. **Elegance & Geometry Audit (*SC2* Predator vs. Hellion)**: A self-centered melee ring encourages "dive in and pray"—collapsing positional micro, terrain use, and ally cover. Compare against a **mid-range narrow line/cone + deliberate 2.5s cooldown window**, which unlocks kiting, enemy alignment vs. spreading, and high-ground play.
+2. **Balance & Role-Overlap Warning**: Adding a dive-shield is a band-aid that creates hidden coupling. **Lock core identity first**, then tune secondary costs instead of stacking defensive mechanics.
+3. **1-Hour Greybox Experiment (No VFX)**: Test both geometries as untextured blocks across 3 silent observation runs; compare player micro-decisions before writing a single shader.
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🏛️ How It Works: 3-Layer Progressive Disclosure
+
+Dumping a 330,000-character book into `CLAUDE.md` or `.cursorrules` destroys context windows, degrades attention, and violates copyright.
+
+`experience-engine` follows the open **[Agent Skills Standard](https://agentskills.io/)** using **3-layer progressive disclosure** — zero copyrighted prose, near-zero idle token footprint, maximum domain precision when triggered:
+
+```mermaid
+flowchart LR
+    A["L0 · Always-On Metadata<br/>(~120 tokens)<br/>name + bilingual triggers"] -->|Task matches game design| B["L1 · SKILL.md Constitution<br/>Core Causal Pipeline<br/>6 Workflows · 5 Iron Laws"]
+    B -->|Loads ONLY 1–2 relevant sheets| C["L2 · 10 Modular Playbooks<br/>references/01..10.md<br/>Models · Math · Checklists"]
+    C --> D["Actionable Output<br/>Emotional Anchor · Explicit Tradeoffs<br/>Minimal Greybox Verification Plan"]
+```
+
+### The 5 Iron Laws Enforced on Your Agent
+
+Every time `experience-engine` activates, your agent is bound by five mandatory engineering rules:
+1. **Anchor Every Verdict in Emotion** — Trace every mechanic or numeric edit to the exact **Human Value** shifted, emotion triggered, and impact on **Flow**.
+2. **Expose Explicit Tradeoffs** — No free lunches. Every recommendation must declare its hidden tax (cognitive load, dev cost, balance coupling, fictional friction, or team politics).
+3. **Preserve Canonical Bilingual Terminology** — Uses exact industry concepts inline (e.g., *Emergent Elegance*, *Emotional Misattribution*, *Yomi*, *Value Curve*, *Dependency Stack*, *Premature Production*).
+4. **Separate Feeling from Confabulation** — Applies the **Emotional Black Box** rule when reading user/tester feedback: trust *what* players felt, distrust *why* they claim they felt it.
+5. **Map ≠ Territory** — Treats every design principle as a falsifiable hypothesis and ends with the **cheapest, fastest greybox or playtest verification step**.
+
+---
+
+## 📚 The 10 Design Law Modules (`references/`)
+
+Covers all **3 Parts / 17 Chapters + Prologue & Epilogue** of *Designing Games* — structured for instant machine routing and human reading:
+
+| Module | Book Coverage | Key Frameworks, Math & Tools |
+| :--- | :--- | :--- |
+| **`01-experience-engine.md`** | Part 1 & Ch. 1 | Mechanics → Events → Human Values → Emotions, Emotional Black Box & Misattribution, **12 Basic Triggers**, Fiction Layer, 2D Emotion Space, Flow, **Two-Factor Immersion Formula** |
+| **`02-elegance-and-skill.md`** | Part 2 & Ch. 2–3 | Elegance Ratio, Emergent Elegance, **9 Smelling Elegance Heuristics**, *SC2* Predator vs. Hellion, Skill Range, **5 Range Levers** (Reinvention, Elastic Challenge, Stealth Training, Emotional Sustenance, Difficulty), Failure Traps |
+| **`03-story-and-agency.md`** | Ch. 4 | **4 Narrative Tools** (Hard/Soft Script, World Narrative, Emergent Story), Apophenia/Labeling/Abstraction/Records, 6 Story Topologies (anti-$2^n$ branching), **Desk-Jumping 4-Tier Fixes**, *Fallout 3* Breakdown |
+| **`04-decisions-and-balance.md`** | Ch. 5–6 | Feeling the Future, AI Predictability, **Information Starvation vs. Overload**, 4 Info-Hiding Vectors, Fictional Ambiguity & Meta-Info, Leaky Teacup Flow, **Fairness vs. Depth**, Degenerate Strategies, **5 Balancing Methods** |
+| **`05-multiplayer-and-yomi.md`** | Ch. 7 | Atomic **Payoff Matrices**, Nash Equilibrium Hierarchy, 3-Way RPS & 2×2 Matching Pennies, Mixed-Strategy Intuition, **5 Yomi Fuzzy Boundaries**, **High-Lethality Law**, Griefing & Skill Disparity Triage |
+| **`06-motivation-and-interface.md`** | Ch. 8–9 | **Dopamine (Wanting ≠ Liking)**, 6 Reinforcement Schedules (FR/VR/FI/VI/DRL/DRH) + Layered/Emergent, Extrinsic Crowding-Out, **Player's Remorse**, Metaphor Vocabulary, Visual Hierarchy, Diverse Redundancy, Indirect Control, **3–4 Frame Latency & 60fps Feel** |
+| **`07-market-and-positioning.md`** | Ch. 10 | Design Purpose Constraints, Winner-Take-All & **Matthew Effect**, Innovator's Dilemma, Untapped Segments, **Value Curves**, **Tall Thin Spike vs. Short Wide Stump**, Confirmation Bias & Expectation Setting |
+| **`08-iteration-and-knowledge.md`** | Part 3 & Ch. 11–13 | Borrowed/Innate Assumptions (Halo, Loss Aversion, WYSIATI), **5 Planning Horizon Laws**, 5 Overplanning Biases (**90% Confidence ≈ 30% Reality**), Silent **Playtesting Protocol**, Greyboxing vs. Premature Production, **9 Knowledge Cards**, **Dependency Stack ($p^n$)** & Core Gameplay Subtractive Test |
+| **`09-team-decisions-and-values.md`** | Ch. 14–17 & Ending | Taylorism vs. **Distributed Cognition**, Natural Authority & **Communicating Intent**, Why Extrinsic Bonuses Fail, **Studio Climate Payoff Matrix**, Fear vs. Love, Rubber Chicken & **Progress Principle**, **8 Decision Effects Framework**, 4 Core Values |
+| **`10-diagnostic-checklists.md`** | All 6 Workflows | Ready-to-run audit rubrics for Concept, Mechanics/Feel, Story/Agency, PvP Balance, Monetization Ethics, and Production Process |
+
+> **Language Note**: The reference playbooks are written in Chinese with all original English terminology preserved inline. Modern LLMs (Claude, GPT/Codex, Gemini) read them natively and automatically respond in English when you prompt in English! *(PRs for a pure-English mirror of `references/` are warmly welcome.)*
+
+---
+
+## 🎯 6 Battle-Tested Prompts to Try Immediately
+
+Once installed, talk naturally in English or Chinese — your agent automatically activates `experience-engine`:
+
+<details open>
+<summary><strong>1. Concept & Market Positioning Audit</strong></summary>
+
+> *"Plot a comparative Value Curve for my roguelike deckbuilder against Slay the Spire and Balatro. Identify 1–2 uncontested 'Tall Thin Spikes', cut the 'Short Wide Stump' bloat, run the Core Gameplay Subtractive Test, and build a Dependency Stack with cascading uncertainty ($p^n$) risks."*
+
+</details>
+
+<details>
+<summary><strong>2. Core Mechanics, Elegance & Game Feel Review</strong></summary>
+
+> *"Audit these 4 player abilities against the 9 Elegance Heuristics—flag any role overlap, scale mismatches, or '20-foot rocket boots' level-design restrictions. Then check our combat HUD for graybox-to-art noise, visual hierarchy, and input exclusivity."*
+
+</details>
+
+<details>
+<summary><strong>3. Narrative Architecture & Player Agency Fix</strong></summary>
+
+> *"Our branching RPG story is blowing up in authoring cost and players keep desk-jumping during emotional briefings. Redesign it using the 4 Narrative Tools, Story Convergence topology, and motivation-alignment techniques."*
+
+</details>
+
+<details>
+<summary><strong>4. PvP Game Theory & Yomi Mind-Games Design</strong></summary>
+
+> *"Map our 4 PvP faction units into atomic payoff matrices to verify zero single pure Nash equilibria, then layer in at least 3 Yomi Fuzzy Boundaries (information manipulation, continuous blending, context-shifting payoffs) and audit our TTK."*
+
+</details>
+
+<details>
+<summary><strong>5. Retention Loop & Monetization Ethics Audit</strong></summary>
+
+> *"Audit our daily quests, gacha drops, and battle pass for fixed-ratio 'shelf moments', extrinsic-reward crowding out of intrinsic exploration, and Player's Remorse risks."*
+
+</details>
+
+<details>
+<summary><strong>6. Playtest Protocol, Greybox Plan & Late-Cycle Crisis Triage</strong></summary>
+
+> *"We're 3 weeks from feature lock and playtesters found a speed potion that cheeses our flagship boss, but marketing already announced the item. Run the 8 Decision Effects matrix across candidate fixes and propose a 1-day low-risk information probe."*
+
+</details>
+
+---
+
+## 🚀 All Installation Methods
+
+### 1. Universal One-Line CLI (Recommended — 40+ Agents)
+
+```bash
+# Install globally to all detected mainstream agents
+npx skills add Justin-sky/experience-engine-skill -g --all
+
+# Install only to specific agents (global)
+npx skills add Justin-sky/experience-engine-skill -g -a claude-code cursor codex antigravity gemini-cli
+
+# Install into current game project only (.agents/skills/experience-engine)
+npx skills add Justin-sky/experience-engine-skill
+
+# Preview available skills without installing
+npx skills add Justin-sky/experience-engine-skill --list
+```
+
+### 2. Claude Code Native Plugin Marketplace
+
+Inside Claude Code:
 ```text
 /plugin marketplace add Justin-sky/experience-engine-skill
 /plugin install experience-engine@experience-engine-marketplace
 ```
 
----
-
-### 方式三：Google Antigravity 原生插件安装
-
-直接克隆到 Antigravity 全局插件目录（自动识别根目录 `plugin.json` 与 `skills/`）：
+### 3. Google Antigravity Native Plugin
 
 ```bash
 git clone https://github.com/Justin-sky/experience-engine-skill.git ~/.gemini/config/plugins/experience-engine
 ```
 
----
-
-### 方式四：无 Node.js 环境零依赖脚本安装
-
-克隆仓库后运行自带安装脚本（自动识别本机已安装的所有主流 Agent 配置目录）：
+### 4. Zero-Node Fallback Scripts (macOS / Linux / Windows)
 
 ```bash
-# macOS / Linux
+# macOS / Linux (auto-detects installed agent dirs; pass --all or --project as needed)
 git clone https://github.com/Justin-sky/experience-engine-skill.git && ./experience-engine-skill/scripts/install.sh
 
 # Windows PowerShell
 git clone https://github.com/Justin-sky/experience-engine-skill.git; .\experience-engine-skill\scripts\install.ps1
 ```
 
-可选参数：`--all`（Windows 为 `-All`）写入全部主流 Agent 路径；`--project`（Windows 为 `-Project`）写入当前项目 `.agents/skills/`。
+---
+
+## 🤝 Contributing & Roadmap
+
+- [ ] Pure-English mirror of `references/01..10.md` for direct human reading alongside the bilingual edition
+- [ ] Engine-specific diagnostic add-ons (Unity / Godot / Unreal greybox & telemetry templates)
+- [ ] Community-contributed real indie game postmortems evaluated through the Experience Engine rubric
+
+Issues and PRs are always welcome! If this skill saved your game from feature creep, premature polish, or a broken core loop, **drop a ⭐ Star** so more indie & AI-native game developers can find it.
 
 ---
 
-## Skill 架构与渐进式加载设计
+## 📜 Attribution & License
 
-为避免把整本书塞爆上下文，本 Skill 采用 **渐进式披露（Progressive Disclosure）** 架构：Agent 平时只加载极轻量元信息；触发后先读取精炼的路由入口 `SKILL.md`，再按实际问题精准按需加载对应的专题方法论 `references/*.md`。
-
-```text
-experience-engine-skill/
-├── README.md                                        # 仓库说明与全平台安装指南
-├── LICENSE                                          # MIT License
-├── plugin.json                                      # Google Antigravity 原生插件清单
-├── .claude-plugin/
-│   ├── marketplace.json                             # Claude Code 插件市场清单
-│   └── plugin.json                                  # Claude Code 插件清单
-├── scripts/
-│   ├── install.sh                                   # macOS / Linux 零依赖安装脚本
-│   └── install.ps1                                  # Windows PowerShell 零依赖安装脚本
-└── skills/
-    └── experience-engine/
-        ├── SKILL.md                                 # 核心入口：心智框架 + 6大工作流 + 专题路由表
-        └── references/
-            ├── 01-experience-engine.md              # 第1部分 + 第1章：机制→事件→情感、12触发器、虚构层、心流、情绪二因论沉浸
-            ├── 02-elegance-and-skill.md             # 第2–3章：浮现的优雅、9条优雅法则、掠夺者vs恶火、技巧范围、5杠杆、失败陷阱
-            ├── 03-story-and-agency.md               # 第4章：四大叙事工具、妄想/标识/抽象、6种拓扑、代理权与跳桌、《辐射3》解剖
-            ├── 04-decisions-and-balance.md          # 第5–6章：感受未来、信息平衡、心流断层、公平vs深度平衡、策略退化、5大平衡法
-            ├── 05-multiplayer-and-yomi.md           # 第7章：收益矩阵、纳什均衡、RPS/猜硬币、心理战(Yomi)5边界、高致命性定律、反破坏
-            ├── 06-motivation-and-interface.md       # 第8–9章：多巴胺(想要≠喜欢)、6类强化程序、玩家悔恨感、视觉层次、间接控制、60fps手感
-            ├── 07-market-and-positioning.md         # 第10章：设计目的、马太效应、创新者困境、价值曲线、又高又细的钉子、证实偏见与预期
-            ├── 08-iteration-and-knowledge.md        # 第3部分导论 + 第11–13章：假设陷阱、规划周期、5大规划偏差、测试协议、灰盒、9张知识卡、依赖堆栈
-            ├── 09-team-decisions-and-values.md      # 第14–17章 + 结束语：分布式思维、沟通意图、团队风气、社交动力与进步原则、8大决策效应、4核心价值
-            └── 10-diagnostic-checklists.md          # 6大场景即用型实战评审检查清单
-```
-
----
-
-## 典型使用示例
-
-安装后，在任意主流 Agent 中直接用自然语言提问即可自动触发 `experience-engine` Skill：
-
-- **新游立项评审**：*“用体验引擎的方法帮我做这款肉鸽卡牌的竞品价值曲线（Value Curve），并做核心玩法减法测试与依赖堆栈拆解。”*
-- **机制与手感诊断**：*“帮我用 9 条优雅法则和掠夺者 vs. 恶火的视角，评审我这 3 个新技能设计有没有职责重叠或内容限制陷阱。”*
-- **多人 PvP 与平衡**：*“把我们这 4 个兵种画成收益矩阵检查是否存在纯纳什均衡，并设计能激发 Yomi 心理战的信息操纵与模糊边界。”*
-- **留存与设计伦理**：*“审计我们这套每日任务和抽奖系统，有没有固定比例尘封时刻、外在奖励挤出内在乐趣，或者引发玩家悔恨感的风险？”*
-- **测试与研发流程**：*“给我们的灰盒战斗关卡写一份标准的 Playtesting 观察测试协议（含测试者分层、沉默守则与非引导追问脚本）。”*
-- **团队管理与复杂变更**：*“距离封版只剩 3 周，发现一个破坏核心 Boss 战的道具，用 8 大决策效应框架帮我评估各方案并制定低成本探针。”*
-
----
-
-## 致谢与版权说明
-
-本仓库内容为基于 Tynan Sylvester 所著 *Designing Games: A Guide to Engineering Experiences*（中文版《体验引擎：游戏设计全景探秘》，秦彬译）原创提炼重构的结构化方法论、诊断清单与工具脚本，**不包含原书逐字正文与插图**，仅供学习与游戏设计工作流辅助。请支持购买正版原著。
+- **License**: [MIT](./LICENSE)
+- **Intellectual Inspiration**: Distilled and restructured from Tynan Sylvester's *Designing Games: A Guide to Engineering Experiences* (O'Reilly Media; Chinese edition《体验引擎：游戏设计全景探秘》, translated by Black Qin).
+- **Copyright Compliance**: This repository contains **100% original synthesized frameworks, checklists, and scripts** — zero verbatim book text or original figures are included. Please support the author by purchasing the official book!
