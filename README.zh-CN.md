@@ -154,6 +154,9 @@ npx skills add Justin-sky/experience-engine-skill -g --all
 
 ## 🚀 全平台安装方式
 
+<details>
+<summary><strong>点击展开全部安装方式（通用 CLI / Claude Code 插件市场 / Antigravity 原生插件 / 无 Node 零依赖脚本）</strong></summary>
+
 ### 1. 全平台通用一键安装（推荐，支持 40+ 主流 Agent）
 
 ```bash
@@ -192,6 +195,8 @@ git clone https://github.com/Justin-sky/experience-engine-skill.git && ./experie
 # Windows PowerShell
 git clone https://github.com/Justin-sky/experience-engine-skill.git; .\experience-engine-skill\scripts\install.ps1
 ```
+
+</details>
 
 ---
 

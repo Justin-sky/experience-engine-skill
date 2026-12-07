@@ -154,6 +154,9 @@ Once installed, talk naturally in English or Chinese — your agent automaticall
 
 ## 🚀 All Installation Methods
 
+<details>
+<summary><strong>Click to expand all installation options (Universal CLI / Claude Code Marketplace / Antigravity Native / Zero-Node Scripts)</strong></summary>
+
 ### 1. Universal One-Line CLI (Recommended — 40+ Agents)
 
 ```bash
@@ -193,6 +196,8 @@ git clone https://github.com/Justin-sky/experience-engine-skill.git && ./experie
 # Windows PowerShell
 git clone https://github.com/Justin-sky/experience-engine-skill.git; .\experience-engine-skill\scripts\install.ps1
 ```
+
+</details>
 
 ---
 
