@@ -1,95 +1,95 @@
-# 决策系统与平衡性设计（Decisions & Balance）
+# Decision Systems and Balance Design
 
-> 对应《体验引擎》第 5 章「决策」、第 6 章「平衡性」。
+> Corresponds to Chapter 5 ("Decisions") and Chapter 6 ("Balance") of *Designing Games: A Guide to Engineering Experiences*.
 
 ---
 
-## 第一部分：决策——互动体验的原子单位（Decisions — Ch. 5）
+## Part I: Decisions — The Atomic Unit of Interactive Experience (Ch. 5)
 
-### 1.1 决策的本质与“感受未来”
-- **游戏独有的情感触发器**：风景、角色、音乐在所有媒体都能激发情感，**唯有游戏通过“决策”激发情感**。
-- **情感驱动决策，而非纯逻辑**：完全理性的选择并不存在；经过训练的潜意识会瞬间推演各选项并释放细微情绪信号（不安 vs. 踏实），正是这些微情感推动选择并构成核心体验。
-- **感受未来（Feeling the Future）**：游戏中的情绪不仅源于*此刻发生了什么*，更源于**玩家感知到*可能*会发生什么**（站在帝国大厦 86 层楼沿 vs. 院子花坛边：微风与站姿完全一致，恐惧却天差地别）。
-  - **设计启示**：必须核算**未被选择的分支**！同样爬墙刺杀技术的两款动作游戏，开放世界每一秒都在玩家脑中投射上百种可能未来（走屋顶/游泳/暗杀），情绪饱满；严格单通道走廊游戏每一秒只有一个未来，即便画面完全一样也空洞乏味。
+### 1.1 The Essence of Decisions and "Feeling the Future"
+- **Games' Unique Emotional Trigger**: Landscapes, characters, and music can evoke emotion in every medium; **only games evoke emotion through decisions**.
+- **Emotion Drives Decisions, Not Pure Logic**: Purely rational choice does not exist; a trained subconscious rapidly simulates each option and emits subtle emotional signals (unease vs. reassurance). These micro-emotions drive choice and constitute the core experience.
+- **Feeling the Future**: Emotion in games arises not only from *what is happening right now*, but from **what the player senses *might* happen** (standing on the 86th-floor ledge of the Empire State Building vs. a backyard garden curb: identical breeze and stance, worlds apart in terror).
+  - **Design Implication**: Always account for **the branches not taken**! Compare two action games sharing identical wall-climbing and assassination tech: an open-world game projects hundreds of possible futures in the player's mind every second (rooftops, swimming, stealth kills), feeling emotionally rich; a strict single-corridor game projects only one future per second and feels hollow and dull even with identical visuals.
 
-### 1.2 可预测性、预设决策与 AI 设计
-- **部分可预测法则**：有意义的决策既不能**完全不可预测**（退化为瞎猜与纯条件反射），也不能**100% 确定**（无需思考直接挑喜欢的）。
-- **系统可预测的两大前提**：① **一致性（Consistency）**（规则跨场景不变，学到的心智模型可迁移）；② **易于理解（Understandability）**（不超过人脑工作记忆推演上限）。
-- **预设决策（Pre-made Decisions） vs. 系统决策**：纯剧情二选一依赖人工编写内容而非可学习机制，最差情况下会沦为“猜策划哪个分支给钱多”。适合合作叙事表达道德认同，但不可与系统决策混淆。
-- **可预测性与 AI**：
-  - **反模式**：盲目追求“更聪明、更拟人”的 AI。
-  - **因果律**：**AI 思考越复杂难测，玩家就越无法制订计划**，导致结果脱离玩家掌控。
-  - **最佳实践**：把 AI 当成清晰、一致的游戏机制来设计（如 RTS 士兵像稳定机器一样执行固定反应，确保战术克制稳定生效）；仅当“与拟人角色进行复杂社交”本身是核心体验时才追求拟人 AI。
+### 1.2 Predictability, Pre-Made Decisions, and AI Design
+- **Law of Partial Predictability**: Meaningful decisions can be neither **totally unpredictable** (collapsing into blind guessing and pure reflexes) nor **100% certain** (requiring zero thought—just picking your preference).
+- **Two Prerequisites for Systemic Predictability**: (1) **Consistency** (rules remain invariant across contexts so learned mental models transfer); (2) **Understandability** (complexity stays within human working-memory simulation limits).
+- **Pre-Made Decisions vs. Systemic Decisions**: Purely narrative binary choices rely on hand-authored content rather than learnable mechanics; at worst, they degenerate into "guessing which branch the designer rewarded with more gold." Useful in collaborative storytelling for expressing moral identity, but never to be conflated with systemic decisions.
+- **Predictability and AI**:
+  - **Anti-Pattern**: Blindly chasing "smarter, more human-like" AI.
+  - **Causal Law**: **The more complex and unpredictable the AI's reasoning, the less players can form plans**, stripping outcomes out of player control.
+  - **Best Practice**: Design AI as a clear, consistent game mechanic (e.g., RTS soldiers executing reliable, machine-like responses so tactical counters work consistently); pursue human-like AI only when "complex social interaction with human-like characters" *is* the core experience.
 
-### 1.3 信息平衡（Information Balance）
-**核心杠杆**：不改动任何一条底层机制，仅靠调整**隐藏或展示多少信息**即可大幅优化决策质量。
+### 1.3 Information Balance
+**Core Lever**: Without changing a single underlying mechanic, simply tuning **how much information is hidden or exposed** dramatically improves decision quality.
 
-| 失衡类型 | 玩家表现 | 根源 | 诊断信号 |
+| Imbalance Type | Player Behavior | Root Cause | Diagnostic Signal |
 | :--- | :--- | :--- | :--- |
-| **信息匮乏（Information Starvation）** | 盲猜、纯反应、死守最保守默认项 | 状态隐蔽、规则不透明、或强迫新手为未知挑战提前做不可逆准备 | 查外部攻略（FAQ/Wiki）后游戏突然好玩很多 |
-| **信息过剩（Information Overload）** | 最优解一眼看穿、毫无悬念、“顺畅但无聊” | 暴露过多状态或结果数据 | 测试者不困惑也不抱怨，但紧张感与博弈完全消失（极易被漏掉的失误） |
+| **Information Starvation** | Blind guessing, pure reaction, clinging to the safest default | Hidden state, opaque rules, or forcing novices into irreversible preparation for unknown challenges | Consulting an external guide (FAQ/Wiki) suddenly makes the game much more fun |
+| **Information Overload** | Optimal move is obvious at a glance, zero suspense, "smooth yet boring" | Exposing too much state or outcome data | Playtesters aren't confused or complaining, yet tension and mind-games vanish completely (an easily missed mistake) |
 
-- **信息匮乏的深坑**：
-  - **已设计的挑战准备问题**：在玩家还不了解敌人与生态时就强迫其做不可逆构建选择（*《质量效应 2》* 6 个职业里 **80% 玩家选了最普通的士兵**，因为看不懂异能/工程师在未知关卡里怎么用）。
-  - **虚构不透明**：当决策依赖精确伤害、冷却、射程或经济数据时，不要死守虚构包装，直接呈现机制数值。
-  - **双重盲区**：设计师受“知识诅咒”无法模拟新手无知，且情感上抗拒承认心爱机制在新手眼里像天书。
-- **信息过剩修复范例（《现代战争 2》心跳传感器）**：常亮穿墙雷达会杀死潜行紧张感；零改动底层机制，仅加两条信息限制即可盘活——① **忍者技能免疫**（空雷达不等于绝对安全，并催生追踪谁带了忍者的心理博弈）；② **每 3.5 秒脉冲刷新一次**（强迫玩家在盲窗内推演敌人位移，也给高手留出卡脉冲绕后空间）。
-- **隐藏信息的 4 种方式**（证明所谓“完全信息游戏”照样隐藏信息）：
-  1. **状态不完整**（扑克底牌）；
-  2. **未来因果复杂度**（国际象棋棋盘全透明，但 3 步后的组合爆炸天然隐藏了未来）；
-  3. **他人的内心状态**（对手的计划、忌惮与盲区——多人游戏的皇冠）；
-  4. **速度 / 人类感知延迟**（大脑处理需约 0.1 秒，最后零点几秒到达的信息实质上是隐藏的，如同时出拳或瞬时探头对枪）。
-- **信息平衡演化典范：扑克 200 年演变**：20 张牌单轮扑克（严重信息匮乏、纯拼运气）→ 52 张换牌扑克 → 种马扑克（每人 3 张明牌，**矫枉过正成信息过剩**，经常明牌直接看死输赢）→ **德州扑克（公共明牌 + 2 张私密底牌）达成信息平衡黄金甜点**。
+- **Pitfalls of Information Starvation**:
+  - **The Designed-Challenge Preparation Problem**: Forcing irreversible build choices before players understand enemies or encounter ecosystems (across 6 classes in **_Mass Effect 2_**, **80% of players picked the plain Soldier**, because they could not tell how Biotics or Engineers would function in unseen levels).
+  - **Fictional Opacity**: When decisions depend on exact damage, cooldowns, range, or economic numbers, stop clinging to diegetic wrapping—surface the mechanical values directly.
+  - **Double Blind Spot**: Designers suffer from the "curse of knowledge" (unable to simulate novice ignorance) and emotionally resist admitting that a beloved mechanic looks impenetrable to newcomers.
+- **Information Overload Fix Exemplar (*Call of Duty: Modern Warfare 2* Heartbeat Sensor)**: An always-on through-wall radar kills stealth tension; with zero changes to underlying mechanics, just two information constraints revive it—(1) **Ninja perk immunity** (an empty radar never guarantees safety, spawning a psychological game of tracking who equipped Ninja); (2) **3.5-second sweep pulse interval** (forcing players to extrapolate enemy movement during blind windows while giving skilled opponents timing gaps to flank between pulses).
+- **Four Ways to Hide Information** (proving that even "perfect-information games" still conceal information):
+  1. **Incomplete state** (hole cards in *Poker*);
+  2. **Future causal complexity** (a *Chess* board is completely open, yet combinatorial explosion 3+ moves ahead naturally conceals the future);
+  3. **Other minds' internal state** (an opponent's plans, fears, and blind spots—the crown jewel of multiplayer games);
+  4. **Speed / Human perceptual latency** (the brain takes roughly 0.1 seconds to process input, so information arriving in the final fraction of a second is functionally hidden—as in simultaneous punches or split-second peek duels).
+- **Information Balance Evolution Exemplar: 200 Years of _Poker_**: 20-card single-round poker (severe information starvation, pure luck) → 52-card draw poker → Stud poker (3 face-up cards per player, **overcorrecting into information overload**, where visible cards often lock in the outcome outright) → **Texas Hold'em (shared community cards + 2 private hole cards), hitting the golden sweet spot of Information Balance**.
 
-### 1.4 两类有问题的信息源
-1. **虚构的歧义（Fictional Ambiguity）**：虚构层暗示的互动远多于机制实际实现的（桌上的烤火鸡能吃？能卖？能当诱饵？）。*反例*：老式冒险游戏“树枝+绳子+泥巴=伪装面具”式离奇脑筋急转弯，无视上千种合情理做法，逼玩家地毯式穷举点击。**解法：用清晰一致的基础机制的巧妙组合来构建谜题（如《超级马里奥》）。**
-2. **游戏超信息（Game Meta-Information）**：玩家从游戏外带来的先验认知（品类套路、公司风格、体量预算、“设计师肯定不会让我卡死”的底气）。常引发**信息过剩**（恐怖游戏声称弹药极缺，玩家却笃定拐角必刷补给箱）。
-   - **常规应对**：顺应超信息约束调整节奏；
-   - **颠覆应对**：**《网络奇兵 2》**干脆无情打破一切安全网（真的可能缺弹药卡死），换取极度真实的无助与恐惧（高风险，仅在核心情绪回报足以抵消时使用）。
+### 1.4 Two Problematic Information Sources
+1. **Fictional Ambiguity**: The fiction implies far more interactions than the mechanics actually support (Can you eat the roast turkey on the table? Sell it? Use it as bait?). *Counter-example*: Classic adventure-game moon logic ("stick + string + mud = disguise mask") ignoring thousands of sensible solutions and forcing exhaustive click-everything brute force. **Fix: Build puzzles from clever combinations of clear, consistent foundational mechanics (as in *Super Mario*).**
+2. **Metagame Information**: Prior knowledge players bring from outside the game (genre tropes, studio style, production budget, the quiet confidence that "the designer won't let me soft-lock"). Often triggers **information overload** (a horror game insists ammo is scarce, yet players feel sure a supply box sits around the next corner).
+   - **Standard response**: Adjust pacing to work with metagame constraints;
+   - **Subversive response**: **_System Shock 2_** ruthlessly strips away every safety net (you truly can run out of ammo and soft-lock), trading safety for visceral helplessness and dread (high risk—use only when the core emotional payoff outweighs the cost).
 
-### 1.5 决策与心流（漏水茶杯模型）
-玩家大脑像一只底部有洞的漏水茶杯，决策如源源不断注入的水：水干了出现**心流断层**，水满了发生**决策溢出**。
-- **5 级决策范围（Decision Scope）**：
-  1. **无须决策（Non-decision）**：习惯性机械动作，**产生零心流**；
-  2. **快捷决策（<1 秒）**：拳脚/躲避/装弹，动作游戏心流主引擎；
-  3. **战略决策（1–5 秒）**：综合位置、克制、装备与历史；
-  4. **深奥决策（10 秒+）**：长远规划与对手读心，唯有最优雅系统能产生；
-  5. **不可能完成的决策**：超载退化为瞎点，摧毁心流。
-  - **技巧相对律**：随熟练度提升，同一决策会沿 `不可能 → 深奥 → 战略 → 快捷 → 无须决策` 不断缩小；**技巧上限 = 最大决策都退化为无须决策的那一刻**。
-- **避免心流断层（Flow Gaps）**：任何 1 秒到 1 小时的无思考空白（技能空窗、炫酷 UI 过场、无法跳过的动画、完全硬控）都会击碎心流。
-  - **用“降级控制干扰”替代完全硬控**：完全眩晕 = 强制断层激怒玩家；更优方案：《现代战争 2》震撼弹（减速模糊但仍可瞄准射击）、方向反转诅咒、《反恐精英》闪光弹（全白屏但仍可凭地图记忆与听声辩位移动开火）。
-- **回合制节奏两极陷阱**：过多琐碎小决策 → **微管理（Micromanagement）**；单步决策过大 → **分析瘫痪（Analysis Paralysis）**。
-- **决策变化（Decision Variation）**：不能永远保持单一强度与单一主题（持续低强度=无聊，持续峰值=精疲力竭）。**原型前自查黑科技：逐秒实时模拟体验**（用整整 5 分钟在脑中逐秒过完 5 分钟的点击、加载与过渡，暴露脑内快进自动跳过的隐藏断层）。
-- **经典节奏范例（《反恐精英》de_aztec 鲍勃 vs. 爱丽丝）**：开局前长周期战略筹划 → 绕路行军低强休整 → 击杀播报（敌方狙击手阵亡+队友掉落 AK-47）触发 0.5 秒战略急转 → 遇伏 0.2 秒速度隐藏信息下的直觉抉择 → 高致命性天然将超高强度枪战压缩在 10 秒内防止脑力透支 → 局间恢复。（*注：早死观战过长仍是其心流断层短板。*）
+### 1.5 Decisions and Flow (The Leaky Teacup Model)
+The player's brain works like a **Leaky Teacup** with a hole in the bottom, and decisions pour in like water: when it runs dry, **flow breaks (flow gaps)** appear; when it overflows, **decision overflow** hits.
+- **5-Tier Decision Spectrum (Decision Scope)**:
+  1. **Non-decision**: Habitual, mechanical actions that **generate zero flow**;
+  2. **Quick / Snap decision (<1 second)**: Strikes, dodges, reloads—the primary flow engine of action games;
+  3. **Strategic decision (1–5 seconds)**: Weighing positioning, counters, gear, and recent history;
+  4. **Deep decision (10+ seconds)**: Long-term planning and opponent mind-reading—achievable only by the most elegant systems;
+  5. **Impossible decision**: Overload degenerating into blind clicking, destroying flow.
+  - **Law of Skill Relativity**: As mastery grows, the same decision shrinks down the ladder: `Impossible → Deep → Strategic → Quick → Non-decision`; **the skill ceiling is the moment the game's largest decisions shrink into non-decisions**.
+- **Eliminating Flow Gaps (Flow Breaks)**: Any thought-free void from 1 second to 1 hour (ability downtime, flashy UI transitions, unskippable animations, total hard stuns) shatters flow.
+  - **Replace Total Hard Lockouts with "Degraded Control Interference"**: Full stuns = forced flow gaps that infuriate players. Superior alternatives: *Modern Warfare 2* stun grenades (slowed movement and blurred vision while aiming and shooting stay live), inverted-control curses, or *Counter-Strike* flashbangs (full whiteout screen while players can still move and shoot using map memory and audio cues).
+- **Turn-Based Pacing Polar Traps**: Too many trivial micro-decisions → **Micromanagement**; a single oversized decision → **Analysis Paralysis**.
+- **Decision Variation**: Never remain locked at one intensity or one theme (sustained low intensity = boredom; sustained peak intensity = exhaustion). **Pre-prototype self-check technique: Second-by-Second Real-Time Mental Simulation** (spend a full 5 real-time minutes walking mentally through 5 minutes of clicks, loading screens, and transitions second by second—exposing hidden flow gaps that mental fast-forwarding skips over).
+- **Classic Pacing Exemplar (*Counter-Strike* `de_aztec`: Bob vs. Alice)**: Pre-round long-horizon strategic planning → low-intensity flanking march breather → kill-feed update (enemy sniper killed + fallen teammate's AK-47 dropped) triggering a 0.5-second strategic pivot → ambush forcing a 0.2-second instinctual decision under speed-hidden information → high lethality naturally compresses peak-intensity gunfights under 10 seconds to prevent mental exhaustion → between-round recovery. (*Note: long post-death spectating remains a flow-gap weakness.*)
 
 ---
 
-## 第二部分：平衡性——打造公平与深度的杠杆（Balance — Ch. 6）
+## Part II: Balance — The Lever for Fairness and Depth (Ch. 6)
 
-### 2.1 重新定义平衡：工具而非目的
-平衡性包括调整**数值参数**（血量/费用/速度）与**结构改写**（增删护盾/技能），它服务于两项独特目的（同时不可损害虚构可信度、跨关一致性与核心手感）：
-1. **公平性的平衡（Fairness）**：消除先手或阵营不公，让胜负真正印证玩家实力。对称游戏天然公平；非对称游戏需精心调优。*第三条路——刻意不公平*：适用于历史还原战役或欢乐社交混乱（《宇宙遭遇 Cosmic Encounter》：“公平并不好玩！”）。
-2. **深度的平衡（Depth）**：让相互竞争的选项接近到连高手都难以一眼判优劣（例：剑的瞬间爆发 vs. 火球持续伤害围绕“战斗是否超过 30 秒”交叉，逼玩家预判战局时长）。
-   - **关键纠偏——平衡的是“策略”，不是“工具”**：脱离语境孤立比较剑和火毫无意义；**策略（Strategy）**是针对特定情境与对手、组合多种工具并含应变分支的完整计划。
+### 2.1 Redefining Balance: A Tool, Not an End
+Balance spans both **numeric tuning** (health, cost, speed) and **structural rewrites** (adding or removing shields/abilities). It serves two distinct purposes (while never undermining fictional believability, cross-level consistency, or core game feel):
+1. **Fair Balance (Fairness)**: Eliminates first-mover or faction advantages so victory genuinely reflects player skill. Symmetric games are inherently fair; asymmetric games demand careful tuning. *Third path — deliberate unfairness*: Appropriate for historical re-enactment campaigns or chaotic social fun (*Cosmic Encounter*: "Fairness isn't fun!").
+2. **Depth Balance (Depth)**: Keeps competing choices so closely matched that even experts struggle to call the winner at a glance (e.g., a sword's instant burst vs. a fireball's damage-over-time crossing around "will this fight exceed 30 seconds?", forcing players to forecast combat duration).
+   - **Critical Correction — Balance _Strategies_, Not _Tools_**: Comparing a sword and fire in isolation is meaningless; a **Strategy** is a complete plan tailored to a specific situation and opponent, combining multiple tools and contingency branches.
 
-### 2.2 策略退化与“可选策略数量误区”
-- **策略退化（Degenerate Strategies）**：某一策略或组合明显压倒其他一切选择，瞬间终结决策乐趣（简单如无敌“查克·诺里斯”单位；涌现如《上古卷轴 3》炼金智力无限循环、NBA“砍鲨战术”）。玩家嘴上拼命找最强套路赢，心底却痛恨毁掉深度的退化套路。
-- **可选策略数量的误区**：**“可行策略越多 = 游戏越深”是假命题！**
-  - *石头剪子布蜥蜴斯波克* 从 3 项扩到 5 项，深度增量为零，只增加了记忆负担；
-  - *德州扑克* 常常只有 **2 个选项（跟注 vs. 弃牌）** 却深不可测。
-  - **法则：只要拥有 ≥2 个势均力敌的策略，深度来自“深化二者之间的权衡复杂度”，而非盲目增加选项数量。**
+### 2.2 Strategy Degeneration (Degenerate Strategies) and the "Number of Viable Strategies" Fallacy
+- **Degenerate Strategies (Strategy Degeneration)**: One strategy or combo clearly dominates every alternative, instantly killing decision interest (from a trivial invincible "Chuck Norris" unit to emergent exploits like *The Elder Scrolls III: Morrowind*'s infinite alchemy-intelligence loop or the NBA's "Hack-a-Shaq" tactic). Players outwardly hunt for the strongest way to win while inwardly hating degenerate tactics that hollow out depth.
+- **The "Number of Viable Strategies" Fallacy**: **"More viable strategies = deeper game" is false!**
+  - Expanding *Rock-Paper-Scissors* to *Rock-Paper-Scissors-Lizard-Spock* (3 → 5 choices) adds zero depth—only memorization burden;
+  - *Texas Hold'em* frequently presents **only 2 choices (call vs. fold)** yet offers fathomless depth.
+  - **Rule: Once you have ≥2 evenly matched strategies, depth comes from *deepening the complexity of the tradeoff between them*, not from blindly multiplying options.**
 
-### 2.3 平衡对象：明确选定目标技巧层级
-不同水平段可触达的策略集不同，**几乎不可能同时为所有水平段做到完美平衡**：
-- 井字棋（儿童有悬念、成人已退化）；《星际争霸 2》前期速攻（新手局退化无解、职业局反而是防守方占优）。
-- **必须做出的战略抉择**：
-  - **面向顶级竞技玩家**（《星际争霸 2》《反恐精英》《街霸 2》）：接受新手局失衡，并准备好支付高昂代价（忍痛砍酷点子、长期职业测试、数年持续补丁）。
-  - **面向中低阶/叙事探索玩家**（《生化奇兵》地雷桶秒大老爹、《晨风》炼金循环）：10 小时流程或探索体验中，高手向极限逃课无伤大雅，资源应砸向世界与剧情而非过度平衡。
+### 2.3 Target of Balance: Explicitly Selecting Your Target Skill Tier
+Different skill tiers can access different strategy sets, making it **virtually impossible to achieve perfect balance for every skill tier simultaneously**:
+- *Tic-Tac-Toe* (suspenseful for young children, solved/degenerate for adults); *StarCraft II* early rushes (unstoppable/degenerate in novice lobbies, yet defender-favored in pro matches).
+- **Mandatory Strategic Decision**:
+  - **Targeting Top Competitive Players** (*StarCraft II*, *Counter-Strike*, *Street Fighter II*): Accept novice-lobby imbalance and prepare to pay a steep tax (ruthlessly cutting cool ideas, prolonged pro playtesting, years of ongoing patches).
+  - **Targeting Mid/Low-Tier or Narrative Exploration Players** (*BioShock*'s proximity-mine barrel one-shotting Big Daddies, *Morrowind*'s alchemy loop): Across a 10-hour campaign or exploration sandbox, expert cheese exploits do little harm—invest studio resources into worldbuilding and narrative instead of over-balancing.
 
-### 2.4 五大实战平衡方法（Balancing Methods）
-平衡难在高度非线性耦合（迪特里希·多纳的**橡皮筋象棋隐喻**：棋子间全用橡皮筋互相拉扯，且笼罩在迷雾中）。实操坚持五法：
-1. **拉满并锁定核心特色，仅用次要属性调平衡**：识别每个元素的核心幻想（火箭背包=飞得极快极远；大炮=超远射程），把它**推到极致并锁死**，再通过价格、重量、噪音、显眼度、禁用副武器、被击中爆炸或附加护盾等次要旋钮去调平——保住鲜明定位与宽阔策略空间。
-2. **果断忍痛删改（Kill Your Darlings）**：若一个机制不阉割核心乐趣就无法平衡，直接砍掉重做，绝不堆砌丑陋特例补丁（*案例：《星际争霸 2》雷神* 原设想空地建造+野外维修+龟速转身导致无解暴兵与被小兵绕死，暴雪果断砍掉酷噱头改回重工厂常规单位）。
-3. **压制冲动，守护“隐性目标（Implicit Goals）”**：条件反射式打地鼠修补如同按贴纸下的气泡——显眼问题吸引全部火力，默默正常运转的健康系统（隐性目标）却被仓促改动误伤。下手前先退后一步推演全局连锁反应。
-4. **制造“旋钮拧到 11（Nigel Tufnel 时刻）”**：平衡 ≠ 扁平无聊（抛硬币最平衡也最无聊）。好策略空间是有高峰有深谷的地形。定期允许团队做“喝了红牛的 18 岁极客”式疯狂实验（10 倍速、百英尺跳、全队无敌罩），多数会回调，但能留住稀世惊喜高峰。
-5. **挖掘测试体验（而非听从修改建议）→ 构建心智系统模型**：测试者给出的修改方案往往糟糕（“删掉步枪”），但背后的体验线索极其宝贵。静默观察 → 非引导式追问 → 反推真实根因（瞄准辅助？弹药经济？UI 不清？）。1 次测试只是个案，**积累 10–20+ 场多样测试后，设计师脑中会涌现出覆盖数百因果关系的“心智系统模型”**，从此能站在全局而非孤例之上做平衡决策。
+### 2.4 Five Practical Balancing Methods
+Balancing is notoriously difficult due to severe nonlinear coupling (Dietrich Dörner's **Rubber-Band Chess metaphor**: every piece is tethered to the others by rubber bands, all hidden in fog). Apply five practical methods:
+1. **Maximize and Lock Core Identity; Balance Only via Secondary Attributes**: Identify each element's core fantasy (jetpack = fly fast and far; artillery cannon = extreme range), **push it to the max and lock it**, then tune through secondary knobs—cost, weight, noise, visibility, disabling sidearms, exploding when shot, or adding shields—preserving sharp identity and a wide strategic space.
+2. **Kill Your Darlings Decisively**: If a mechanic cannot be balanced without gutting its core fun, cut and redesign it cleanly instead of bolting on ugly special-case patches (*Case study: StarCraft II's Thor*—originally built on the battlefield, field-repairable, with sluggish turn speed, creating unstoppable mass pushes alongside helpless kiting by tiny units; Blizzard cut the cool gimmick and rebuilt it as a standard Factory unit).
+3. **Suppress Knee-Jerk Fixes; Protect "Implicit Goals"**: Reflexive whack-a-mole patching acts like pressing bubbles under a sticker—loud problems grab all attention while quietly working healthy systems (**implicit goals**) suffer collateral damage from hasty changes. Step back and trace global ripple effects before editing.
+4. **Create "Turn It Up to 11" (Nigel Tufnel) Moments**: Balance ≠ flat tedium (a coin flip is perfectly balanced and utterly dull). Great strategy spaces are terrains of high peaks and deep valleys. Periodically let the team run wild "Red-Bull-fueled 18-year-old geek" experiments (10× speed, 100-foot jumps, team-wide invulnerability bubbles)—most get scaled back, yet a few leave behind rare signature peaks.
+5. **Mine Playtest Experiences (Not Fix Suggestions) → Build a Mental System Model**: Playtesters' proposed fixes are usually bad ("delete the rifle"), yet their experiential clues are priceless. Observe silently → ask non-leading follow-ups → infer the real root cause (aim assist? ammo economy? unclear UI?). One test is an isolated case; **accumulating 10–20+ diverse playtests crystallizes a "mental system model" spanning hundreds of causal links inside the designer's mind**, enabling holistic balance decisions rather than reactive patchwork.

@@ -1,108 +1,108 @@
-# 优雅、技巧、深度、无障碍与失败处理（Elegance & Skill）
+# Elegance, Skill, Depth, Accessibility, and Failure Handling
 
-> 对应《体验引擎》第 2 部分导语、第 2 章「优雅」、第 3 章「技巧」。
+> Corresponds to *Designing Games* Part II Introduction, Chapter 2 "Elegance," and Chapter 3 "Skill."
 
 ---
 
-## 第一部分：优雅（Elegance — Ch. 2）
+## Part I: Elegance (Ch. 2)
 
-### 1.1 第 2 部分总原则：权衡与微变量学习法
-- **没有唯一的“最佳设计理念”**：每个设计决定都在多维度上同时引发利弊权衡（如加教学 NPC 降低门槛，却提高成本并损害世界观一致性；华丽美术提升美感，却可能干扰决策清晰度）。
-- **如何真正学会游戏设计**：不要拿两款截然不同的游戏大而化之地对比（混杂变量太多），而要**做单一微小改动，观察多组新玩家的稳定变化**（看 3 个玩家 → 改 1 个细节 → 再看 3 个新玩家）。体验看似玄学，底层机制却是严格可复现的理性因果。
+### 1.1 Part II Guiding Principles: Tradeoffs and Single-Variable Learning
+- **There Is No Single "Best Design Philosophy"**: Every design decision creates simultaneous tradeoffs across multiple dimensions (adding a tutorial NPC lowers the skill barrier yet raises production cost and strains world consistency; lush art boosts beauty yet can obscure tactical readability).
+- **How to Truly Learn Game Design**: Never draw sweeping conclusions by comparing two completely different games (too many confounding variables). Instead, **make one small change and observe consistent shifts across fresh groups of players** (watch 3 players → change 1 detail → watch 3 new players). Experience feels mysterious on the surface, yet its underlying machinery follows reproducible, rational cause and effect.
 
-### 1.2 优雅的本质与成本核算
-- 每多加一个机制，都要支付隐性税：研发/调优/测试成本、性能预算、虚构限制，以及**最昂贵的成本——玩家注意力与认知负荷（Player Attention Cost）**。
-- **雕塑家隐喻**：优秀游戏不是靠堆砌特性，而是靠**不断凿去多余材料**显露出来的。
-- **优雅公式**：
+### 1.2 The Nature of Elegance and Cost Accounting
+- Every added mechanic levies a hidden tax: engineering, tuning, and QA cost, performance budgets, fictional constraints, and **the steepest cost of all — Player Attention and Cognitive Load**.
+- **The Sculptor Metaphor**: Great games are not built by piling on features; they are revealed by **relentlessly chipping away excess stone**.
+- **The Elegance Formula**:
 
-$$\text{优雅（Elegance）} = \frac{\text{情感爆发力} \times \text{体验多样性}}{\text{玩家认知成本} + \text{开发与系统成本}}$$
+$$\text{Elegance} = \frac{\text{Emotional Potency} \times \text{Experiential Variety}}{\text{Player Cognitive Cost} + \text{Development \& System Cost}}$$
 
-### 1.3 浮现的优雅（Emergent Elegance）与优雅悖论
-- **乘法效应 vs. 加法堆砌**：单有“射击”体验极窄；单有“观察”看一圈就腻；`射击 + 观察`（《太空侵略者》）催生瞄准与优先级；`射击 + 观察 + 移动` 则乘法级爆发出掩体、迂回、突击与空间探索——支撑起数代百亿美元级 FPS 品类。
-- **优雅悖论（为什么优雅极难做到）**：
-  - **笨拙孤立的机制**（“只对哥布林有效的法杖”）：平衡极容易，改伤害不影响任何其他系统，但毫无涌现乐趣。
-  - **优雅强交互的机制**（可同时作用于兽人、法师、商人、队友的范围法杖）：零额外学习成本即可爆发海量变化，但**牵一发而动全身**（为哥布林削伤害就打不动兽人；野外强力的范围伤害在室内会误伤队友）。这正是“简单优雅反而是最高难度手艺”的原因。
+### 1.3 Emergent Elegance and the Elegance Paradox
+- **Multiplicative Synergy vs. Additive Bloat**: "Shooting" alone yields a narrow experience; "observing" alone grows stale after one look around; `Shooting + Observing` (*Space Invaders*) births aiming and target prioritization; `Shooting + Observing + Moving` multiplies outward into cover, flanking, assaults, and spatial exploration — sustaining generations of multi-billion-dollar FPS franchises.
+- **The Elegance Paradox (Why Elegance Is So Difficult)**:
+  - **Clumsy, isolated mechanics** (a "wand that only hurts goblins"): effortless to balance — tweaking its damage touches no other system — yet produces zero emergent delight.
+  - **Elegant, tightly coupled mechanics** (an area-of-effect wand affecting orcs, mages, merchants, and allies alike): unlocks massive variety at zero extra learning cost, yet **pulling one thread moves the whole web** (nerfing its damage against goblins leaves it useless against orcs; strong outdoor splash damage causes indoor friendly fire). That is why simple elegance is the hardest craft of all.
 
-### 1.4 嗅出优雅的 9 条启发式法则（Smelling Elegance）
+### 1.4 9 Heuristics for Smelling Elegance
 
-| # | 法则 | 核心原理 | 实战判例 / 反例 |
+| # | Heuristic | Core Principle | Practical Benchmark / Counterexample |
 | :--- | :--- | :--- | :--- |
-| 1 | **与大多数机制高频交互** | 交互面越广，可能性空间呈组合级增长（甚至同机制自交互，如象棋兵阵）。 | 审查新技能时问：它能与多少现有技能、队友、多敌人、地形、剧情与状态交互？仅连 1–2 个 → 多半不优雅。 |
-| 2 | **规则极简（餐巾纸测试）** | 压低理解成本，把玩家脑力留给真正有意思的策略与体验。 | 最好的机制写在餐巾纸上听一遍就能懂。 |
-| 3 | **多功能复合用途** | 一个工具同时承担攻、防、战术与战略，瞬间催生取舍张力。 | 《生化危机》站桩射击且命中可硬直丧尸 → 开枪同时是**进攻**与**防守**；赛车过弯同时是提速与卡位；潜行投掷物既是攻击又是声东击西诱饵。 |
-| 4 | **职责不重复** | 职责重叠付出 2 倍复杂度与研发成本，只换回 1 倍体验变化。 | 若第 2 个侦察单位只是数值微调而非开辟新体验维度，直接合并或砍掉。 |
-| 5 | **复用既有习惯与界面** | 免费借用品类惯例、现实生活与文化符号的先验认知。 | 仅在真正核心的“根部”创新，不要在表层操作习惯上无端标新立异。 |
-| 6 | **子系统规模匹配（Scale Matching）** | 数值、空间、时间量级相近时，子系统才能无痛互通与资源互换。 | **反例**：步兵与携带千磅炸弹的战机混在同一关卡，步兵掩体在战机视角毫无意义，撕裂成两个割裂游戏。<br>**典范**：《万智牌》（7 张手牌、20 点生命、3–10 法力、2–12 永久物、1–8 攻防、10–30 回合）→ 生命、手牌、法力、生物可干净 1:1 互相转化。 |
-| 7 | **高频重复使用** | 只用一次的是噱头（1:1 性价比）；伟大机制重复运行数万次仍每次不同。 | 最快过滤问句：“这个机制重复 100 次后还好玩吗？”重复不保证优雅，但**无重复必无优雅**。 |
-| 8 | **不对游戏内容施加隐性限制** | 避免原型期看似酷炫、量产期却绑死关卡/美术/剧情的“隐形毒药”。 | **20 英尺火箭靴陷阱**：原型试玩爽翻天，量产时逼迫关卡策划删光所有低屋顶与民宅、到处塞空气墙。跳跃距离、房间高度、载具尺寸、同屏人数（帧率上限）均需警惕此坑。 |
-| 9 | **榨干已有界面表现力** | 不增新按键，却凭细腻输入（摇杆推幅、扳机轻重、点按/长按/松开）拉开高手上限。 | **安全前提**：必须做到**高手借细节获利、新手无视细节也能顺畅玩**（如赛车游戏新手只按满左/满右照样能跑）。 |
+| 1 | **Interacts Frequently with Most Other Mechanics** | Broader interaction surfaces expand the possibility space combinatorially (including self-interaction, like pawn chains in *Chess*). | When auditing a new ability, ask: how many existing abilities, allies, enemy types, terrain elements, story states, and statuses does it touch? Connecting to only 1–2 → almost certainly inelegant. |
+| 2 | **Minimalist Rules (The Napkin Test)** | Minimize comprehension overhead so player brainpower goes toward interesting decisions and experience. | The finest mechanics fit on the back of a napkin and click on the first explanation. |
+| 3 | **Multi-Purpose Versatility** | A single tool serving offensive, defensive, tactical, and strategic roles immediately generates rich tradeoff tension. | *Resident Evil*'s rooted shooting staggers zombies on hit → firing is simultaneously **offense** and **defense**; racing cornering is both speed and blocking; stealth throwables double as attacks and distractions. |
+| 4 | **No Overlapping Roles** | Redundant roles pay 2× the complexity and production cost for only 1× the experiential variety. | If a second scout unit differs only by minor stat tweaks without opening a new experiential dimension, merge or cut it. |
+| 5 | **Reuse Existing Habits and Interfaces** | Borrow prior cognitive models for free from genre conventions, real life, and cultural symbols. | Innovate only at the true structural "roots" — never reinvent surface control conventions just to look different. |
+| 6 | **Scale Matching Across Subsystems** | When numeric, spatial, and temporal scales align closely, subsystems interoperate smoothly and trade resources cleanly. | **Counterexample**: Mixing infantry and fighter jets carrying 1,000-lb bombs in the same level renders infantry cover meaningless from the cockpit, fracturing one game into two.<br>**Gold Standard**: *Magic: The Gathering* (7 cards in hand, 20 life, 3–10 mana, 2–12 permanents, 1–8 power/toughness, 10–30 turns) → life, cards, mana, and creatures convert cleanly 1:1. |
+| 7 | **High-Frequency Repetition** | A one-off trick is a gimmick (1:1 payoff); great mechanics run tens of thousands of times and feel fresh every time. | Fastest filter question: *"Is this mechanic still fun on its 100th repetition?"* Repetition does not guarantee elegance, but **zero repetition guarantees zero elegance**. |
+| 8 | **Imposes No Hidden Content Constraints** | Avoid "stealth poisons" that feel awesome in prototype yet handcuff level design, art, and narrative in full production. | **20-Foot Rocket Boots Trap**: Thrilling in a test box, yet in production forces level designers to strip out low ceilings and interior houses and spam invisible walls everywhere. Watch jump height, room ceilings, vehicle sizes, and entity counts (framerate caps). |
+| 9 | **Squeeze Maximum Expressiveness from Existing Interfaces** | Add zero new buttons while letting nuanced input (stick tilt, trigger pressure, tap / hold / release) stretch the expert ceiling. | **Safety Prerequisite**: Experts must profit from nuance while **novices play smoothly even if they ignore it** (e.g., racing novices still compete fine using binary full-left / full-right steering). |
 
-### 1.5 经典案例对比：《星际争霸 2》掠夺者（Predator） vs. 恶火（Hellion）
-*(注：书中“掠夺者”指自由之翼战役中的机械虎单位 Predator，与恶火同为速攻反轻甲范围伤害单位，但暴雪仅在多人对战保留了恶火。)*
+### 1.5 Classic Case Study: *StarCraft II* — Predator vs. Hellion
+*(Note: The Predator is the mechanical tiger unit from the* Wings of Liberty *campaign — like the Hellion, a fast anti-light area-damage unit, yet Blizzard retained only the Hellion in multiplayer.)*
 
-| 对比维度 | 掠夺者（Predator — 移出多人） | 恶火（Hellion — 多人常青树） |
+| Comparison Axis | Predator (Cut from Multiplayer) | Hellion (Multiplayer Staple) |
 | :--- | :--- | :--- |
-| **速度 / 生命 / 冷却** | 速度 `4` / 血量 `140` / 冷却 `1.0s` | 速度 `4.25` / 血量 `90` / 冷却 `2.5s` |
-| **伤害几何形态** | 近战单体 + **以自身为圆心的圆形范围伤害** | 中距离**细长直线穿透火焰**（对轻甲加成） |
-| **走位与阵型博弈** | 盼着被敌人包围，对手只需散开即可；实战变成“冲进人群听天由命”。 | 敌人排成直线时伤害爆炸、被包围时只能打 1 个伤害归零 → 双方展开“拉扯穿串 vs. 散开包夹”的动态走位舞。 |
-| **地形与友军协同** | 贴身攻击 → 无法隔墙、隔友军或借高地输出。 | 中程直线 → 可隔墙、躲友军后排或站高地白嫖。 |
-| **微操节奏窗口** | `1s` 极短冷却无走位空档，基本只能站撸看戏。 | `2.5s` 较长冷却留出充裕移动窗口 → 催生高张力**边打边跑（Kiting）**微操。 |
+| **Speed / HP / Cooldown** | Speed `4` / HP `140` / Cooldown `1.0s` | Speed `4.25` / HP `90` / Cooldown `2.5s` |
+| **Damage Geometry** | Melee single-target + **circular AoE centered on itself** | Medium-range **narrow linear piercing flame** (bonus vs. light) |
+| **Positioning & Formation Play** | Wants to be surrounded, so opponents simply spread out; combat collapses into "charge in and hope." | Devastating when foes line up, near-zero splash when surrounded → sparks a dynamic positioning dance of *"lining up skewers vs. splitting to surround."* |
+| **Terrain & Allied Synergy** | Point-blank melee → cannot attack over walls, behind allies, or from high ground. | Mid-range line → fires safely over walls, behind allied frontlines, or from high-ground perches. |
+| **Micro Cadence Window** | Tiny `1.0s` cooldown leaves no movement window — largely degenerates into stand-and-watch brawling. | Longer `2.5s` cooldown creates generous movement windows → breeds high-tension **hit-and-run kiting** micro. |
 
-- **终极启示**：恶火开发和理解成本绝不高于掠夺者，纸面上甚至比“雷电机械虎”显得平淡无奇。**真正的优雅在纸面上往往毫不酷炫——永远用“涌现可能性空间的广度与深度”而非纸面酷炫度评判机制。**
+- **Ultimate Takeaway**: The Hellion costs no more to build or learn than the Predator, and on paper looks far plainer than a "lightning mechanical tiger." **True elegance rarely looks flashy on paper — always evaluate mechanics by the breadth and depth of their emergent possibility space, never by paper coolness.**
 
 ---
 
-## 第二部分：技巧、深度、无障碍与失败（Skill — Ch. 3）
+## Part II: Skill, Depth, Accessibility, and Failure (Ch. 3)
 
-### 2.1 深度、无障碍与技巧范围（Skill Range）
-- **古迪洛克地带（Goldilocks Zone）**：心流位于“挫败（太难）”与“无聊（太简单）”之间，且因人而异。
-- **深度（Depth）与技巧上限（Skill Ceiling）**：
-  - **解谜者悖论**：玩家拼命想“破解”一款技巧游戏，一旦真正破解又会立刻弃坑（失去学习与悬念）。
-  - **理论完美玩家测试法**：对比“理论最优玩家”与“人类顶级玩家”——相等为**有限上限**；理论最优远胜人类顶级为**无止境深度游戏**（象棋、扑克、足球、《星际争霸》多人）。
-  - *注意*：中等上限完全合理（如《刺客信条 2》因不可打断攻击动画限制了战斗天花板，但以此换取了电影美感、剧情与低门槛）。
-- **无障碍（Accessibility）与技巧障碍/下限（Skill Barrier）**：开始享受游戏所需的最低前置能力（FPS 双输入移动+瞄准、键鼠操作、阅读能力）。老练设计师极易因“熟练盲区”低估新手门槛。
-- **技巧范围（Skill Range）**：从下限到上限的跨度（“易上手、难精通”即宽技巧范围）。
-  - **人群漂移效应（Population Drift）**：同一套代码的《反恐精英》，2000 年下限在休闲玩家，到 2010 年因存量玩家苦练十年，实际门槛整体右移至资深玩家区间。
-- **无明确目标的游戏玩具（Software Toys）**：《模拟人生》《我的世界》《矮人要塞》同样存在**技巧门槛**（除 UI 外还包括**文化素养**，如看懂派对/卧室/出轨的社会含义）与**深度需求**（玩家会自发给自己定目标，若自定目标一玩就穿依然会弃坑）。
+### 2.1 Depth, Accessibility, and Skill Range
+- **The Goldilocks Zone**: Flow sits between "frustration (too hard)" and "boredom (too easy)," and its exact position varies from player to player.
+- **Depth and Skill Ceiling**:
+  - **The Solver's Paradox**: Players strive obsessively to "solve" a skill game — yet abandon it the instant they succeed (losing both learning and suspense).
+  - **Theoretical Perfect Player Test**: Compare a "theoretically optimal player" against the "best human player" — if they match, the game has a **finite Skill Ceiling**; if theoretical perfection vastly outplays top humans, it is an **endless-depth game** (*Chess*, *Poker*, soccer, *StarCraft* multiplayer).
+  - *Note*: A moderate ceiling is entirely legitimate (e.g., *Assassin's Creed II* caps combat skill with uninterruptible attack animations in exchange for cinematic beauty, narrative drive, and a low entry barrier).
+- **Accessibility and Skill Floor (Skill Barrier)**: The minimum prerequisite capability required just to begin enjoying the game (dual-input FPS movement + aiming, mouse-and-keyboard fluency, reading literacy). Veteran designers routinely underestimate the **Skill Floor** due to an "expertise blind spot."
+- **Skill Range**: The span from Skill Floor to Skill Ceiling ("easy to learn, hard to master" = a wide **Skill Range**).
+  - **Population Drift**: Running the exact same codebase, *Counter-Strike*'s effective Skill Floor sat in casual territory in 2000, yet by 2010 — after a decade of veteran mastery — drifted sharply rightward into hardcore territory.
+- **Goal-Free Software Toys**: Games without explicit win conditions (*The Sims*, *Minecraft*, *Dwarf Fortress*) still carry a **Skill Floor** (beyond UI, **cultural literacy** — grasping the social meaning of a party, a bedroom, or infidelity) and **depth requirements** (players invent self-directed goals and still quit if those goals crack immediately).
 
-### 2.2 延伸技巧范围的 5 大杠杆（外加底层杠杆 #0：优雅）
+### 2.2 Five Levers for Stretching Skill Range (Plus Foundational Lever #0: Elegance)
 
-#### 杠杆 1：自我再造（Reinvention）
-没有任何单一微技巧能无限支撑深度；深度游戏通过**“游戏套游戏”的阶梯嵌套**延伸上限——当肌肉记忆接管前一层，腾出的大脑带宽会立刻解锁下一层全新游戏。
-- **《虚幻竞技场》五级阶梯**：`1. 虚构层（爽感/爆炸）` → `2. 瞄准` → `3. 掌控地图（制高点/道具刷新）` → `4. 追踪对手（脑内推演走位与埋伏）` → `5. 心理战（无限上限）`。
-- **三大通用再造阶段**：
-  1. **手动阶段（Manual Stage）**：攻克界面与基础执行（瞄准、旋转方块、下棋走法）。
-  2. **情景阶段（Situational Stage）**：操作自动化后转向“何时/何地/对谁用”，包含最多的子再造层级与设计内容。
-  3. **心理阶段（Mental Stage）**：情绪与注意力自控、干扰对手心态、读心博弈（Yomi）。**这也解释了为何几乎所有无止境深度游戏都是多人游戏——再复杂的机器规则终会被摸透，唯有另一个活人的大脑永无止境。**
+#### Lever 1: Self-Reinvention
+No single micro-skill can sustain infinite depth on its own. Deep games stretch their **Skill Ceiling** via **nested "games within games"** — as muscle memory automates one layer, freed cognitive bandwidth immediately unlocks an entirely new game above it.
+- ***Unreal Tournament* 5-Rung Ladder**: `1. Fiction Layer (spectacle / explosions)` → `2. Aiming` → `3. Map Control (high ground / item timers)` → `4. Opponent Tracking (building a Mental Model of movement and ambushes)` → `5. Mind-Games / Yomi (infinite ceiling)`.
+- **Three Universal Self-Reinvention Stages**:
+  1. **Manual Stage**: Mastering the interface and foundational execution (aiming, rotating *Tetris* blocks, legal *Chess* moves).
+  2. **Situational Stage**: Once execution turns automatic, focus shifts to *when, where, and against whom* to act — containing the richest stack of sub-reinvention layers and design content.
+  3. **Psychological Stage**: Regulating one's own emotions and focus, rattling opponents' composure, and playing layered mind-games (Yomi). **This explains why virtually every endless-depth game is multiplayer: any finite machine ruleset can eventually be mapped, whereas another live human mind is bottomless.**
 
-#### 杠杆 2：弹性挑战（Elastic Challenge）
-抛弃只匹配极窄人群的“非黑即白及格线”，同时设计**梯度成功**与**梯度失败**：
-- **梯度成功**：飞镖同心圆（而非 1 英寸二元靶心）；街机分数阶梯；《杀手》任务评级（一路突突也能通关，零目击“沉默刺客”则是高手终极追求）。
-- **梯度失败**：跳空后自动抓崖壁爬起（损失时间与节奏而非即死）；AI 队友倒地濒死可拉起（消耗资源与时机而非直接团灭）。
+#### Lever 2: Elastic Challenge
+Abandon binary pass/fail gates that fit only a sliver of the audience; design both **graded success** and **graded failure**:
+- **Graded Success**: Concentric dartboard rings (instead of a binary 1-inch bullseye); arcade score ladders; *Hitman* mission ratings (blasting through still completes the level, while zero-witness "Silent Assassin" fuels expert mastery).
+- **Graded Failure**: Automatic ledge-grab recovery after a mistimed jump (costs time and momentum rather than instant death); downed AI or co-op teammates entering a revivable bleed-out state (drains resources and tempo rather than triggering an instant wipe).
 
-#### 杠杆 3：潜移默化式训练（Stealth Training）
-避免像直升机父母般频繁弹窗打断心流：
-1. **融入虚构剧情**（《使命召唤 4》精英小队教官障碍场）；
-2. **给教学加弹性挑战**（障碍场自带计时破纪录排名，新手学操作、老手刷速通）；
-3. **可跳过或前置诊断**；
-4. **按需自适应触发**（仅当系统检测到玩家缺失该知识时才提示——**最好的训练是玩家不需要时根本不会出现的训练**）。
+#### Lever 3: Invisible Training
+Avoid hovering like a helicopter parent with flow-shattering tutorial popups:
+1. **Weave training into the Fiction Layer** (*Call of Duty 4: Modern Warfare*'s elite SAS instructor obstacle course);
+2. **Attach Elastic Challenge to tutorials** (add a timed leaderboard to the obstacle course so novices learn controls while veterans chase speedrun records);
+3. **Make training skippable or gated by upfront diagnostics**;
+4. **Trigger adaptively on demand** (surface hints only when telemetry confirms the player lacks a specific piece of knowledge — **the best training is training that never appears when the player doesn't need it**).
 
-#### 杠杆 4：情感维持（Emotional Sustenance）
-新手跨过技巧障碍前必有一段无法享受挑战乐趣的脆弱期（高流失区），必须用**零/低技巧情感触发器**（美术、角色、音乐、悬疑、朋友吐槽）托底。
-- **典范《生化奇兵》**：坠机入海 → 火光中游向复古灯塔（纯悬疑、零难度）→ 无威胁步行探索 → 震撼开场宣言 → 循序递进发放扳手、质粒、枪械与骇客系统；数小时后玩家已掌控复杂系统却毫无“上课”感。
+#### Lever 4: Emotional Maintenance
+Before clearing the **Skill Floor**, novices endure a fragile high-churn stretch where challenge cannot yet carry the fun; buoy them with **zero-/low-skill emotional triggers** (art, character, music, suspense, banter with friends).
+- **Gold Standard (*BioShock*)**: Plane crash in the Atlantic → swimming through burning wreckage toward a mysterious Art Deco lighthouse (pure suspense, zero skill demand) → threat-free walk and exploration → electrifying ideological monologue → staggered rollout of wrench, plasmids, firearms, and hacking; hours later the player commands a rich combat system without ever feeling "lectured."
 
-#### 杠杆 5：改变难度（Changing Difficulty）
-| 难度模式 | 机制 | 优势 | 陷阱与最佳实践 |
+#### Lever 5: Changing Difficulty
+| Difficulty Mode | Mechanism | Strengths | Traps & Best Practices |
 | :--- | :--- | :--- | :--- |
-| **显式难度（Explicit）** | 菜单选简单/普通/困难 | 透明清晰优雅 | 业界无统一标准导致玩家选错焦虑 → 加**前置诊断关推荐**、写清差异并**允许中途随时切换**。 |
-| **适应性难度（Adaptive / DDA）** | 暗中动态调敌方强度/补给/援助 | 无缝守护休闲/中度玩家心流 | **必须彻底隐形**（穿帮即毁真实感）；**不适合硬核精通玩家**（他们需要稳定标尺且会反过来钻空子）。**黄金混合方案（《生化危机 5》）**：内部设 1–10 级动态难度，简单锁在 `1–4`、普通 `3–7`，最高专家模式则**永久锁死 `10`**。 |
-| **隐式难度（Implicit）** | 玩家通过职业、策略与推进节奏自然选择难度 | 零违和感，且**可在多人竞技中使用** | 《军团要塞 2》狙击手（高瞄准门槛）vs. 医生/工程师（低瞄准门槛）；《使命召唤 4》推进触发刷怪（老手狂冲同时打多波、新手逐波推进）。 |
+| **Explicit Difficulty** | Menu selection (Easy / Normal / Hard) | Transparent, honest, and elegant | Lack of industry standards causes wrong-pick anxiety → add an **upfront diagnostic mission recommendation**, explain concrete differences clearly, and **allow mid-game switching anytime**. |
+| **Adaptive Difficulty (DDA)** | Quietly scales enemy strength, supplies, or aim assist in the background | Seamlessly protects Flow for casual and mid-core players | **Must stay 100% invisible** (getting caught ruins plausibility); **poor fit for mastery-driven hardcore players** (they need a fixed yardstick and will exploit the system). **Gold-Standard Hybrid (*Resident Evil 5*)**: internal `1–10` dynamic scale where Easy clamps to `1–4`, Normal to `3–7`, and top Professional mode **locks permanently at `10`**. |
+| **Implicit Difficulty** | Players organically choose difficulty via class, strategy, and pacing | Zero immersion friction, and **works inside competitive multiplayer** | *Team Fortress 2* Sniper (high aim barrier) vs. Medic / Engineer (low aim barrier); *Call of Duty 4: Modern Warfare* advance-triggered spawns (veterans rush ahead fighting overlapping waves; novices clear wave by wave). |
 
-### 2.3 处理失败与规避失败陷阱（Handling Failure & Failure Traps）
-- **铁律：绝不要惩罚“玩家”（强迫玩家忍受重复读条、重看动画、机械刷怪），而要惩罚“游戏角色或虚拟状态”！**
-- **三种建设性失败模型**：
-  1. **推进式受挫（《星际争霸 2》单人）**：进攻失利只损失部队，战场继续演变，重整战术再打而非从头重来。
-  2. **零摩擦瞬时复活（《超级食肉男孩》）**：10 秒死一次、**不到 1 秒瞬时重生**，死百次心流不断，玩家依然竭力求生。
-  3. **娱乐化崩盘（《矮人要塞》）**：要塞陷落时哥布林横行、洪水倒灌、矮人发疯，角色惨不忍睹，玩家乐不可支。
-- **失败陷阱（Failure Traps）**：胜负已定却强迫玩家继续煎熬的状态（落后太远追不上的赛车、卡死进度的线性 Boss、**没弹药时触发自动存档的死档**）。
-  - **解法**：① **弹性底线**（弱威力无限弹药副武器 / 缓慢回血底线，拉回“虽难但能赢”）；② **干脆投降机制**（竞技策略及时开下一局）；③ **卡关检测 + 绕行跳关**（《超级食肉男孩》20 关过 18 关即可进下一大关，卡住 1–2 关不堵死流程）。
+### 2.3 Handling Failure and Avoiding Failure Traps
+- **Iron Law: Never punish the *player* (forcing repeated load screens, unskippable cutscenes, or tedious backtracking) — punish the *character or fictional state* instead!**
+- **Three Constructive Failure Models**:
+  1. **Forward-Moving Setbacks (*StarCraft II* single-player)**: A failed assault costs only your strike force; the battlefield continues evolving and you regroup tactically rather than restarting from scratch.
+  2. **Zero-Friction Instant Respawn (*Super Meat Boy*)**: Die every 10 seconds with **sub-1-second instant respawn**; across hundreds of deaths Flow never breaks, yet players still fight desperately to survive.
+  3. **Entertaining Collapse (*Dwarf Fortress*)**: As a fortress succumbs to goblin raids, floods, and berserk dwarves, the characters suffer horribly while the player laughs in delight.
+- **Failure Traps**: Hopeless states where defeat is already sealed yet the game forces the player to endure drawn-out misery (falling insurmountably behind in a race, hitting a brick-wall linear boss, **an auto-save triggering with zero ammo left — a soft-locked save**).
+  - **Countermeasures**: ① **Elastic floor** (weak infinite-ammo sidearm or slow baseline health regen restoring "hard, yet winnable" tension); ② **Clean surrender mechanics** (competitive strategy games allowing immediate concession to launch the next match); ③ **Stuck detection + bypass/skip** (*Super Meat Boy* unlocks the next chapter upon clearing 18 of 20 levels, ensuring 1–2 roadblock stages never stall progression).

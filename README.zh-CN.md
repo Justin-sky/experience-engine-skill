@@ -10,7 +10,9 @@
 
 <p>
   <a href="./README.md"><strong>English</strong></a> ·
-  <a href="./README.zh-CN.md"><strong>简体中文</strong></a>
+  <a href="./README.zh-CN.md"><strong>简体中文</strong></a> ·
+  <a href="./skills/experience-engine/SKILL.md">Skill Core (EN)</a> ·
+  <a href="./docs/zh-CN/README.md">中文手册</a>
 </p>
 
 <p>
@@ -98,7 +100,7 @@ npx skills add Justin-sky/experience-engine-skill -g --all
 每次 `experience-engine` 激活，Agent 都必须遵守以下五条硬纪律：
 1. **以情感为终极锚点**：任何机制或数值建议都必须明确指出它改变了哪项**人类价值（Human Value）**、触发何种具体情感、对**心流**产生何种影响。
 2. **显式摊牌权衡代价（Tradeoffs）**：不存在零代价神招——每条建议必须同步揭示其隐性税（认知负荷、研发成本、平衡耦合、虚构冲突或团队政治效应）。
-3. **保留中英双语标准术语**：精准使用行业通用概念（如 `浮现的优雅（Emergent Elegance）`、`情感错位（Emotional Misattribution）`、`心理战（Yomi）`、`价值曲线（Value Curve）`、`依赖堆栈（Dependency Stack）`、`早产型创作（Premature Production）`）。
+3. **自动跟随语言与标准术语**：英文主干 Skill + 双语自动触发——中文提问时用规范中文并附英文原词回复（如 `浮现的优雅（Emergent Elegance）`、`情感错位（Emotional Misattribution）`、`心理战（Yomi）`、`价值曲线（Value Curve）`、`依赖堆栈（Dependency Stack）`、`早产型创作（Premature Production）`），英文提问时输出纯正英文。
 4. **剥离情感黑盒与事后脑补**：分析玩家或测试反馈时，强制拆分“原始情绪感受（可信）”与“口头归因理由（高度怀疑）”。
 5. **模型是地图而非真理**：明确标出待验证假设，并永远附上**成本最低、周期最短的灰盒验证或静默测试方案**。
 
@@ -202,7 +204,7 @@ git clone https://github.com/Justin-sky/experience-engine-skill.git; .\experienc
 
 ## 🤝 共建与路线图
 
-- [ ] 补充纯英文镜像版 `references/01..10.md`，方便海外开发者不借助 Agent 直接阅读
+- [x] Skill 内核全面升级为纯英文标准版（[`skills/experience-engine/`](./skills/experience-engine/SKILL.md)），完整中文手册保留于 [`docs/zh-CN/`](./docs/zh-CN/README.md) 供直接阅读
 - [ ] 增补引擎实战扩展模板（Unity / Godot / Unreal 灰盒与埋点遥测规范）
 - [ ] 收集社区真实独立游戏案例，用《体验引擎》标尺做公开复盘
 

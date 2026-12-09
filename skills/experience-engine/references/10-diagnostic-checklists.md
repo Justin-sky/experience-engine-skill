@@ -1,67 +1,67 @@
-# 《体验引擎》实战诊断检查清单与评审模板（Diagnostic Checklists）
+# The Experience Engine: Diagnostic Checklists & Review Templates
 
-> 当用户要求“评审我的游戏方案 / 诊断某个系统问题 / 给团队做研发体检”时，按场景选取对应清单逐项核查，并始终落脚到**可验证的体验假设与具体权衡**。
-
----
-
-## 清单 1：新游立项与市场定位评审（Concept & Positioning Review）
-
-- [ ] **体验目标清晰度**：能否用具体情绪词（而非空泛的“好玩/有趣”）描述玩家每分钟的核心体验与目标氛围（1 分钟静止测试应呈现何种感受）？
-- [ ] **目的与商业模式对齐**：买断 / 订阅 / F2P / 独立艺术的变现约束，是否与单局时长、门槛、深度和留存循环自洽？
-- [ ] **价值曲线（Value Curve）尖钉测试**：对比 4–6 款真实竞品列出 8–12 个市场价值维度——本项目在哪 **1–2 个维度上能做到全市场第一或完全无竞争**？
-- [ ] **反“矮树桩”砍法审计**：中小团队是否狠心砍掉了拼不过巨头的“我也有”平庸特性，避免陷入马太效应正面战？
-- [ ] **核心玩法减法测试**：剥离 95% 外围功能与剧情后，剩下的最小核心循环（3–5 个元素）本身能否立得住？
-- [ ] **依赖堆栈（Dependency Stack）与 Backlog**：是否已画出核心子系统的强依赖栈，并把所有上层构想放入去耦合的设计 Backlog，拒绝提前对外官宣上层特性？
-- [ ] **预期管理前置**：暂定游戏名、核心卖点与视觉基调是否会触发与实际玩法一致的证实偏见（而非误导预期）？
+> When asked to review a game concept, diagnose a systems issue, or audit a team's production health, select the matching checklist below, verify item by item, and always ground verdicts in **falsifiable experiential hypotheses and explicit tradeoffs**.
 
 ---
 
-## 清单 2：核心机制、优雅与操作手感诊断（Mechanics, Elegance & Feel）
+## Checklist 1: Concept & Positioning Review *(Workflow 1)*
 
-- [ ] **9 项优雅速检**：高交互面 / 餐巾纸极简 / 多功能攻防复用 / 职责不重叠 / 复用常识习惯 / 子系统规模匹配 / 100 次复玩不腻 / 无“20 英尺火箭靴”式内容限制 / 新手可忽略而高手可深挖的界面表达。
-- [ ] **掠夺者 vs. 恶火检验**：当前机制是纸面酷炫但单调的孤立噱头，还是能凭几何/节奏窗口激发动态走位与地形协同的优雅设计？
-- [ ] **技巧范围与 5 大杠杆**：下限（含 UI 与文化门槛）与上限是否匹配目标体量？是否设计了自我再造阶梯（手动 → 情景 → 心理）、弹性成败、无感教学、前期情感维持与合适难度模式？
-- [ ] **失败与失败陷阱**：失败惩罚的是“角色/局内状态”还是“玩家”（重复读条/重看动画）？是否存在 0 弹药死档、不可跳过硬墙或落伍绝望局？
-- [ ] **信息平衡与心流断层**：查攻略是否会显著提升乐趣（信息匮乏）？最优解是否一眼看穿（信息过剩）？逐秒实时推演是否存在冷却空窗、硬控断层、冗长过渡动画？
-- [ ] **界面清晰度与手感**：灰盒上美术后是否变成视觉噪声？关键提示是否有双通道可变冗余与动态视觉层次？是否存在同指操作互斥冲突？输入缓冲、隐形辅助与 60fps（高速动作类）是否达标？
-
----
-
-## 清单 3：叙事、世界观与玩家代理权审查（Story & Agency Audit）
-
-- [ ] **叙事工具选型**：是否滥用了切断心流的硬脚本过场？能否替换为**软脚本**（保交互）、**世界性故事**（抗干扰、非线性、分层复玩）或**浮现故事**？
-- [ ] **世界观一致性（Kinesis 测试）**：核心玩法道具/机制是否在建筑、海报、经济与历史中留下自洽痕迹？
-- [ ] **浮现叙事 5 要素**：是否通过**标识**（命名/动态特质）、适度**抽象留白**（别用僵硬特写毁掉妄想）、**保存记录**（战场残留/回放）与克制的**解说**放大玩家脑补？
-- [ ] **结构防爆炸**：是否规避了 $2^n$ 天真分支树，改用中心辐射、分支任务 + 故事聚合、或《质量效应 2》式“线性开篇 → 开放枢纽 → 线性终局”？开放世界任务是否采用抗中断的波浪节奏？
-- [ ] **跳桌与动机对齐**：玩家求乐/测边界的冲动是否与角色目标冲突？优先顺序：① 从玩法张力对齐目标 → ② 用世界观自然消除“桌子” → ③ 冷处理无回报 → 尽量避免生硬禁操作。
-- [ ] **人类交互务实方案**：是否绕开了 AI 模拟深度日常闲聊的死胡同（如隔空语音、回环对话树、用核心玩法动词做叙事选择）？
+- [ ] **Emotional Target Clarity**: Can you specify the player's minute-to-minute core experience and target atmosphere with concrete emotion words (never vague "fun/interesting") — and define what the **One-Minute Static Test** should evoke?
+- [ ] **Design Purpose & Business Model Alignment**: Do the monetization constraints (Retail Box / Subscription / F2P / Indie Art) structurally align with session length, skill floor, depth, and retention loops?
+- [ ] **Value Curve Spike Test**: Plotting 4–6 real competitors across 8–12 Market Value axes — on which **1–2 axes can this game rank #1 in the entire market or stand completely uncontested** as a **Tall Thin Spike**?
+- [ ] **Anti-"Short Wide Stump" Cut Audit**: Has a small or indie team ruthlessly cut "me-too" mediocre features it cannot beat incumbents on, avoiding a head-on battle against **Winner-Take-All** dynamics and the **Matthew Effect**?
+- [ ] **95% Core Gameplay Subtractive Test**: After stripping away 95% of peripheral features and story, does the minimal core loop (3–5 atomic elements) stand on its own?
+- [ ] **Dependency Stack & Design Backlog**: Have you mapped the hard foundational **Dependency Stack**, moved all upper-layer ideas into a decoupled **Design Backlog**, and refused to publicly announce upper-stack features ahead of validation?
+- [ ] **Upstream Expectation Setting**: Do the working title, core selling hooks, and visual tone prime **Confirmation Bias** in lockstep with the actual gameplay (rather than creating misleading expectations)?
 
 ---
 
-## 清单 4：平衡性、多人博弈与社区生态体检（Balance & Multiplayer Audit）
+## Checklist 2: Mechanics, Elegance & Feel Audit *(Workflow 2)*
 
-- [ ] **目标技巧段声明**：已明确选择主攻顶级竞技还是中低阶探索体验，不妄图无代价同时完美平衡所有分段？
-- [ ] **策略退化排查**：是否存在无脑最优解或套娃循环？核心决策是否具备 ≥2 个势均力敌、需深度权衡的*策略*（而非堆砌无意义的选项数量）？
-- [ ] **核心特色锁死**：平衡调整是否守住了单位/道具的核心幻想，优先动次要代价旋钮，实在不行直接砍掉重做？
-- [ ] **非纯纳什均衡检验**：把原子级策略交互画出收益矩阵——是否避开了单一纯纳什均衡，对称用干净 3 元 RPS、非对称用 2×2 猜硬币？
-- [ ] **心理战（Yomi）5 大模糊边界**：是否具备连续策略配比、随局势跳变的复杂收益、获取/阻断/欺骗信息手段、单次交火 ≤4 人的空间隔离，以及与目标玩法匹配的致命性（TTK）？
-- [ ] **破坏行为与混乱容错**：局外统计（如 K/D）是否诱导玩家背离局内目标？高乐高伤型 Griefing 是否已物理封堵？野队出现新手或掉线时，是否做到“只分享胜利，不分担连带崩盘”？
-
----
-
-## 清单 5：激励循环、商业化与伦理体检（Motivation & Ethics Audit）
-
-- [ ] **想要 vs. 喜欢检验**：玩家不断回来是因为真正享受核心体验，还是仅被多巴胺强化程序驱动、停下来就涌现**玩家悔恨感**？
-- [ ] **强化节奏防断层**：显性与浮现强化轨道是否存在同步空窗（尘封时刻）？多轨叠加是否交错绑定常规玩法、防止玩家单刷？
-- [ ] **防外在奖励挤出**：是否误把金币/数值任务强加在原本充满内在乐趣的探索、创造或社交行为上？如无法精准量化玩家真实意图，宁可移除外在评分。
+- [ ] **9 Heuristics for Smelling Elegance Scan**: Broad interaction surface / napkin simplicity / multi-purpose offensive & defensive utility / zero role overlap / reusing existing conventions & habits / subsystem scale matching / still compelling on the 100th repetition / zero **"20-Foot Rocket Boots"** content restrictions / expressive interface depth that novices can ignore while experts exploit.
+- [ ] **_SC2_ Predator vs. Hellion Test**: Is the mechanic a paper-cool yet one-note isolated gimmick, or an elegant design whose geometry and timing windows spark dynamic positioning and terrain synergy?
+- [ ] **Skill Range & 5 Extension Levers**: Do the skill floor (including UI and cultural barriers) and skill ceiling match project scope? Have you engineered the **Self-Reinvention** ladder (Manual → Situational → Psychological), **Elastic Challenge**, **Invisible (Stealth) Training**, early **Emotional Maintenance**, and appropriate **Difficulty** modes?
+- [ ] **Failure & Failure Traps**: Does failure punish the *character/in-game state* or the *player* (forced reload screens / rewatching cutscenes)? Are there zero-ammo soft-locks, unskippable hard walls, or hopeless fall-behind death spirals?
+- [ ] **Information Balance & Leaky Teacup Flow Breaks**: Would reading an external guide dramatically improve fun (**Information Starvation**)? Is the optimal move immediately obvious (**Information Overload**)? Does a second-by-second real-time mental trace expose **Leaky Teacup** flow breaks caused by cooldown voids, hard crowd-control locks, or bloated transition animations?
+- [ ] **Interface Clarity & Game Feel**: Does dressing greybox in final art turn signal into visual noise? Do critical cues use dual-channel **Variable Redundancy** and dynamic **Visual Hierarchy**? Are there same-finger **Control Exclusivity** conflicts? Do input buffering, invisible input assistance, and a 60fps latency budget (for high-speed action genres) meet the bar?
 
 ---
 
-## 清单 6：开发流程、测试协议与团队决策体检（Process & Team Audit）
+## Checklist 3: Story & Agency Audit *(Workflow 3)*
 
-- [ ] **规划周期与偏见自查**：原创核心规划周期是否足够短（≤数天）？是否陷入治愈性规划、群体规划偏差或 90% 自负盲区（实测成功概率按 30% 估算）？
-- [ ] **灰盒纪律**：是否有任何美术/配音在下一轮玩法测试数据到位前提前铺开（早产型创作）？评审人员是否具备跨越光环效应评估灰盒的能力？
-- [ ] **测试协议合规性**：观察测试是否严守绝对沉默？新手（舒洁测试）与高玩是否分层抽样？样本是否达到经验重复收敛（拒绝凭 $N=1$ 乱改）？提问是否剥离情感错位与引导词？
-- [ ] **知识工具匹配**：当前未知数最适合 9 张知识卡片中的哪一张？团队压力/焦虑是否正在扼杀右脑 aSTG 沉思？
-- [ ] **权利与风气健康度**：领导是在**沟通意图**还是**泰勒式霸占/空降指点**？员工提一个有风险的点子时，团队风气收益表是净正还是净负？是否用真实游戏测试动力、高期望、橡皮鸡与每日可见微进度（进步原则）取代绩效奖金与吼叫？
-- [ ] **8 维复杂决策表**：临近里程碑做跨学科大改前，是否评估了设计、开发成本、不成熟负担、重大故障风险、流程负担、政治、文化与决策成本，并用 1 天低成本探针先压缩不确定性？
+- [ ] **Narrative Tool Selection**: Are you overusing flow-breaking **Hard Scripting** cutscenes? Can they be replaced by **Soft Scripting** (preserving interaction), **World Narrative** (tamper-proof, non-linear, layered replayability), or **Emergent Story**?
+- [ ] **World Consistency (The Kinesis Test)**: Do core gameplay gadgets and mechanics leave self-consistent traces throughout architecture, signage/posters, economy, and history?
+- [ ] **5 Drivers of Emergent Story**: Do you amplify player **Delusion (Apophenia)** via **Signposting / Labeling** (names & dynamic traits), deliberate **Abstraction** (never killing imagination with stiff close-ups), **Recording** (battlefield persistence / replays), and restrained **Exposition**?
+- [ ] **Anti-Explosion Story Topology**: Have you avoided naive $2^n$ branching trees in favor of **Hub-and-Spoke**, **Side-Quest + Convergence**, or a *Mass Effect 2* hybrid structure ("Linear Opening → Open Hub → Linear Endgame")? Do open-world quests use interruptible **wave pacing**?
+- [ ] **Desk-Jumping & Motivation Alignment**: Does the player's drive for fun or boundary-testing clash with the character's goals? Enforce strict priority order: (1) align goals via gameplay tension → (2) diegetically remove the "table" through world design → (3) benign neglect (no reward) → avoid brute-force control lockouts wherever possible.
+- [ ] **Pragmatic Human Interaction Solutions**: Have you routed around the dead end of AI-simulated deep casual conversation (e.g., radio/intercom dialogue, looping hub-and-spoke dialogue trees, or reusing core gameplay verbs as narrative choices)?
+
+---
+
+## Checklist 4: Balance & Multiplayer Audit *(Workflow 4)*
+
+- [ ] **Target Skill Tier Declaration**: Have you explicitly committed to either top-tier competitive esports or mid/low-tier discovery — without attempting to balance all tiers simultaneously for free?
+- [ ] **Degenerate Strategy Scan**: Are there dominant no-brainer tactics or exploit loops? Do core decisions offer ≥2 closely matched *strategies* demanding deep tradeoff analysis (rather than bloating meaningless option counts)?
+- [ ] **Core Identity Lock-In**: Do balance passes lock and protect each unit's or item's core fantasy, tuning secondary cost knobs first — and cutting/reworking outright if it cannot be balanced without gutting the fantasy?
+- [ ] **No-Pure-Nash-Equilibrium Test**: Plot atomic strategy interactions in a **Payoff Matrix** — have you eliminated single pure **Nash Equilibria**, using clean 3-option **Rock-Paper-Scissors (RPS)** for symmetric matchups and 2×2 **Matching Pennies** for asymmetric ones?
+- [ ] **5 Yomi Fuzzy Boundaries**: Does the combat loop include continuous strategy blending, complex context-shifting payoffs, mechanics for information acquisition/denial/deception, spatial isolation keeping local skirmishes to ≤4 players, and play-style-matched lethality (TTK)?
+- [ ] **Anti-Griefing & Chaos Tolerance**: Do metagame stats (such as K/D) incentivize players to abandon match win objectives? Is high-fun / high-damage griefing physically blocked (per the **Griefer Fun × Victim Cost** matrix)? When public lobbies contain novices or disconnects, does the system **"share victories, don't share collapses"**?
+
+---
+
+## Checklist 5: Motivation & Ethics Audit *(Workflow 5)*
+
+- [ ] **Wanting vs. Liking Test**: Do players return because they genuinely enjoy the core experience (fulfillment / Liking), or solely because dopamine reinforcement schedules compel them — triggering **Player's Remorse** the moment they stop?
+- [ ] **Reinforcement Cadence & Shelf Moment Audit**: Do explicit and emergent reinforcement tracks leave synchronized dry spells (**Shelf Moments**)? Are layered schedules staggered and tied to regular play to prevent solo-grinding synchronization exploits?
+- [ ] **Anti-Extrinsic Crowding-Out Audit**: Have you mistakenly bolted gold or numeric quests onto intrinsically enjoyable exploration, creation, or social play? Where genuine player intent cannot be cleanly measured, strip extrinsic scoring altogether.
+
+---
+
+## Checklist 6: Process & Team Audit *(Workflow 6)*
+
+- [ ] **Planning Horizon & Bias Self-Check**: Is the planning horizon for original core mechanics short enough (≤ a few days)? Have you caught **Therapeutic Planning**, **Group Planning Bias**, or the **90% overconfidence blind spot** (calibrating 90%-confident plans to a ~30% actual hit rate)?
+- [ ] **Greybox Discipline**: Is any final art or voice acting being built before the next round of playtest data arrives (**Premature Production**)? Are reviewers capable of seeing past the **Halo Effect** when evaluating greybox builds?
+- [ ] **Playtesting Protocol Compliance**: Do observation sessions strictly enforce total silence? Are novices (**Kleenex Testers**) and expert players properly stratified? Does sample size reach empirical convergence (refusing to pivot off $N=1$)? Are debrief questions purged of **Emotional Misattribution** traps and leading phrasing?
+- [ ] **Knowledge Tool Matching**: Which of the **9 Knowledge Cards** best matches the biggest active unknown? Is team stress or anxiety shutting down right-brain aSTG contemplation?
+- [ ] **Authority & Studio Climate Health**: Is leadership **Communicating Intent** (honoring **Natural Authority**) or falling into Taylorist **Arrogation / Swoop-and-Poop** micromanagement? When a developer pitches a risky idea, is the **Creative vs. Fear Climate** payoff matrix net-positive or net-negative? Are you using **Playtest Motivation**, high expectations, playful social nudges (**Rubber Chicken**), and visible daily micro-progress (**Progress Principle**) instead of performance bonuses and yelling?
+- [ ] **8 Decision Effects Matrix**: Before executing a high-stakes cross-discipline change near a milestone, have you evaluated all 8 dimensions — **Design Effects, Development Cost, Immaturity Burden, Catastrophic Failure Risk, Process Burden, Political Effects, Cultural Effects, and Decision Cost** — and used a **1-day low-cost information probe** to compress uncertainty first?

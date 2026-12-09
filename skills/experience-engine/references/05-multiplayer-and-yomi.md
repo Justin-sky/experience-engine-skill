@@ -1,98 +1,98 @@
-# 多人游戏、博弈论与心理战（Multiplayer, Game Theory & Yomi）
+# Multiplayer, Game Theory & Yomi
 
-> 对应《体验引擎》第 7 章「多人游戏」。
+> Maps to *Designing Games*, Chapter 7: "Multiplayer."
 
 ---
 
-## 1. 游戏设计师的博弈论（Game Theory）
+## 1. Game Theory for Game Designers
 
-### 1.1 单人攻空城 vs. 多人思维对抗
-- **单人游戏（攻打空城）**：破解静态规则系统，城墙不会猜测你的意图。
-- **多人游戏（攻打重兵把守的城堡）**：**两个智能大脑彼此预判、反制与欺骗**。胜负不再取决于更大的攻城锤，而取决于习惯、假设、信息与计谋。
-- **应用边界——游戏 vs. 策略交互（Strategy Interaction）**：不要试图用博弈论建模整场游戏，而应将其精准用于**原子级的策略交互点**（如格斗的拳/防/摔、点球方向选择、双门小屋攻防）。
+### 1.1 Storming an Empty Castle vs. Duel of Minds
+- **Single-Player (Storming an Empty Castle)**: Cracking a static rule system — the castle walls never try to predict your intentions.
+- **Multiplayer (Storming a Heavily Defended Castle)**: **Two intelligent minds anticipating, countering, and deceiving one another.** Victory no longer comes from building a bigger battering ram, but from reading habits, assumptions, information, and stratagems.
+- **Scope Boundary — Whole Game vs. Strategy Interaction**: Never try to model an entire game with game theory; apply it surgically to **atomic strategy interactions** (e.g., strike/block/throw in fighting games, penalty-kick direction choices, two-door shack engagements).
 
-### 1.2 收益矩阵（Payoff Matrix）与纳什均衡（Nash Equilibrium）
-博弈论同时覆盖零和竞争、纯合作与竞合博弈：
+### 1.2 Payoff Matrix & Nash Equilibrium
+Game theory spans zero-sum competition, pure cooperation, and mixed-motive (coopetitive) interactions:
 
-1. **攻城博弈（非对称零和）**：攻方 `{攻城锤攻大门, 工兵炸围墙}` vs. 守方 `{弓箭手守围墙, 焦油守大门}` → 没有任何一方存在无条件最优解，胜负完全取决于预测与欺骗。
-2. **捕鹿博弈（Stag Hunt — 竞合信任）**：萨格与布拉尔格各自选择 `{捕鹿, 捕兔子}`：双捕鹿=双方饱餐；一方捕鹿一方捕兔=捕鹿者饿死、捕兔者吃一点；双捕兔=双方吃一点。
-- **纳什均衡定义**：收益矩阵中的某一组策略组合，**任何一方单方面改变自己的策略都无法获得更高收益**。
-  - 注意：捕鹿博弈存在**两个纯纳什均衡**——“双捕鹿（最优）”与“双捕兔（次优却稳定，因为单方面改捕鹿会饿死）”。
-- **博弈结构优劣三级阶梯**：
-  1. **1 个纯纳什均衡 = 设计失败**：所有理性玩家必然收敛到唯一招式，零博弈与读心空间。
-  2. **多个纯纳什均衡**（捕鹿博弈）：可用——产生信任与协调张力，但仍有提升空间。
-  3. **0 个纯纳什均衡**（攻城、石头剪子布、猜硬币）：**黄金标准**——只要知道对手出招，总存在克制它的绝杀反制，把预测、欺骗与心理操控拉满。
+1. **Siege Game (Asymmetric Zero-Sum)**: Attacker `{Battering Ram on the Gate, Sappers Breaching the Wall}` vs. Defender `{Archers on the Wall, Boiling Tar at the Gate}` → neither side has an unconditionally optimal choice; victory hinges entirely on prediction and deception.
+2. **Stag Hunt (Mixed-Motive Trust)**: Thag and Blarg independently choose `{Hunt Stag, Hunt Rabbit}`: both hunt stag = both feast; one hunts stag while the other hunts rabbit = the stag hunter starves while the rabbit hunter eats a little; both hunt rabbit = both eat a little.
+- **Nash Equilibrium Definition**: A strategy combination in a **Payoff Matrix** where **neither player can earn a higher payoff by unilaterally changing their own strategy**.
+  - Note: Stag Hunt has **two pure Nash equilibria** — "both hunt stag (optimal)" and "both hunt rabbit (suboptimal yet stable, because switching alone to stag hunting leads to starvation)."
+- **Three-Tier Quality Ladder of Game-Theoretic Structures**:
+  1. **1 Pure Nash Equilibrium = Design Failure**: All rational players inevitably converge on a single dominant move, leaving zero strategic or mind-game space.
+  2. **Multiple Pure Nash Equilibria** (Stag Hunt): Viable — creates trust and coordination tension, though room for improvement remains.
+  3. **0 Pure Nash Equilibria** (Siege, Rock-Paper-Scissors, Matching Pennies): **Gold Standard** — whenever you know the opponent's move, a decisive counter exists, maximizing prediction, deception, and psychological manipulation.
 
-### 1.3 唯二纯粹无纯纳什均衡骨架：石头剪子布 & 猜硬币
-扩展出更多符号（如“石头—剪子—布—蜥蜴—斯波克”每项克两项）纯属**结构臃肿**：3 项已达成“无纯纳什均衡”，多加选项只增加记忆成本而不增加博弈深度！
+### 1.3 The Only Two Pure Zero-Nash Skeletons: Rock-Paper-Scissors & Matching Pennies
+Expanding to extra symbols (such as "Rock-Paper-Scissors-Lizard-Spock," where each item beats two others) is pure **structural bloat**: 3 options already eliminate pure Nash equilibria, so extra choices add memorization cost without deepening the game.
 
-| 骨架模式 | 适用类型 | 结构 | 经典范例 |
+| Skeleton Pattern | Applicable Game Type | Structure | Classic Examples |
 | :--- | :--- | :--- | :--- |
-| **石头剪子布（RPS）** | **对称游戏**（双方行动集相同） | 3 元循环（$A > B > C > A$） | 格斗：`防守 > 拳击 > 摔投 > 防守`；策略：`长枪兵 > 骑兵 > 弓箭手 > 长枪兵` |
-| **猜硬币（Matching Pennies）** | **非对称游戏**（2 角色各 2 选项，一求同、一求异） | 跨角色 4 状态循环 | 攻城博弈；FPS 守双门小屋；二战水雷 vs. 扫雷舰；**《星际争霸 2》TvZ** |
+| **Rock-Paper-Scissors (RPS)** | **Symmetric games** (both sides share identical action sets) | 3-element cycle ($A > B > C > A$) | Fighting games: `Block > Strike > Throw > Block`; Strategy: `Pikemen > Cavalry > Archers > Pikemen` |
+| **Matching Pennies** | **Asymmetric games** (2 roles, 2 options each: one seeks to match, the other to mismatch) | Cross-role 4-state cycle | Siege game; FPS two-door shack defense; WWII naval mines vs. minesweepers; ***StarCraft II* TvZ** |
 
-- **典范：《星际争霸 2》人虫 4 兵种猜硬币引擎**：人族 `{陆战队员, 攻城坦克}` vs. 虫族 `{爆虫, 异龙}`——`异龙 > 攻城坦克` → `陆战队员 > 异龙` → `爆虫 > 陆战队员` → `攻城坦克 > 爆虫`。一套极简 4 兵种循环即可支撑数百小时绝不重复的顶级电竞对抗。
+- **Exemplar: *StarCraft II* Terran-vs.-Zerg 4-Unit Matching Pennies Engine**: Terran `{Marine, Siege Tank}` vs. Zerg `{Baneling, Mutalisk}` — `Mutalisk > Siege Tank` → `Marine > Mutalisk` → `Baneling > Marine` → `Siege Tank > Baneling`. A minimalist 4-unit loop sustains hundreds of hours of non-repetitive, world-class esports competition.
 
-### 1.4 混合策略（Mixed Strategies）
-没有纯纳什均衡的博弈仍存在**混合纳什均衡**：按精确概率随机出招，使对手无法剥削。
-- **足球点球实证案例**（球速 125 英里/小时，飞行仅 ~0.2 秒，守门员必须提前起跳 = 非对称猜硬币）：
-  - 踢擅长侧：被扑中 **63.6%** / 扑反 **94.4%**；踢弱侧：扑反 **89.3%** / 被扑中 **43.7%**。
-  - *前提条件*：擅长侧被扑中（63.6%）必须低于弱侧未扑中（89.3%），否则踢擅长侧退化为纯纳什均衡。
-  - *最优混合*：以 **59.7%** 概率踢擅长侧、**40.3%** 踢弱侧 → 无论门将往哪扑，预期进球率稳定在 **74.0%**（若贪心多踢擅长侧至 65%，门将死扑擅长侧即可把进球率压到 72.6%）。现实联赛统计表明，人类球员凭直觉即可逼近该数学最优频率。
-- **无数学直觉法则**：**在混合纳什均衡点上，所有有效选项的期望收益严格相等。** 调优非对称选项时可直接用此判据检验。
-
----
-
-## 2. 心理战（Yomi / Mind Games）
-
-### 2.1 定义与架构
-- **心理战（Yomi，源自格斗设计师 David Sirlin 对日语“读心”的引用）**：通过预判对手意图、欺骗与计谋，获取**超越纯博弈论数学计算之外的优势**。
-- 石头剪子布与猜硬币只是底层骨架，纯抛硬币并不好玩；真正点燃情感的，是架在骨架之上的**模糊边界（Fuzzy Boundaries）**——它让富含几何、空间、情绪与人际直觉的人类大脑能够战胜纯数学。
-
-### 2.2 产生心理战的 5 大模糊边界 / 条件
-1. **流畅组合使用策略（连续策略空间）**：用无限可微调的混合配比替代僵硬的离散二选一。例：《星际争霸 2》人族可在 `15 枪兵 + 1 坦克` 与 `8 枪兵 + 5 坦克` 间平滑切换，虫族必须现场估算最小代价的 `爆虫 + 异龙` 配比 → **技巧上限推向无限**。
-2. **复杂且难以量化的收益**：真实收益随局势剧烈变化且无法化约成简单整数，迫使玩家不仅估算收益，还要预判对手*如何误判收益*。
-   - *《星际争霸 2》五大上下文乘数*：① **造价不对称**（廉价枪兵换昂贵异龙大赚）；② **战略筹码**（坦克架到主基地 vs. 中场遭遇战）；③ **空间阵型**（散阵枪兵反制爆虫却怕异龙，抱团则相反）；④ **临界数量逆转**（海量枪兵可在接敌前点杀少量爆虫，海量异龙可无损秒少量枪兵）；⑤ **玩家专长倾斜与情绪干扰**（丢分矿惊慌失措、贪追异龙丢坦克——高手不仅拼逻辑，更拼**情绪自控**）。
-3. **随机心理（人类无法生成真随机）**：世界石头剪子布 5 万美元大奖赛依然拼技巧，因为人脑充满概率偏见（0/1 序列过度交替、抗拒连续出同招），敏锐玩家能捕捉 35% vs. 33.3% 的微小倾向并反杀。
-4. **操纵信息（Information Manipulation）**：
-   - **获取信息**：侦察兵、队友通气、听脚步声、心跳传感器、人族雷达扫描；
-   - **阻断/拒绝信息**：击杀侦察兵、烟雾弹、干扰器、比赛前期藏杀手锏（赛场博弈）；
-   - **散布假信息**：显性技能（幻象单位）+ **涌现式常规机制欺骗**（推开门却翻窗进；在敌方侦察视野里故意造机场诱骗对手暴防空）；
-   - **多层次蒙骗**：假装不知道自己已掌握的信息，或假装看穿对方——难以硬编码，却会从丰富的基础信息机制中自然涌现。
-5. **玩家数量不能太多（2–4 人认知上限）**：推演 2–3 个对手的心思已极耗脑力，**超过 ~4 个活跃对手时心理战就会崩解**，退化为纯机制反应。
-   - **大型多人游戏破局法**：① **硬隔离**（《魔兽世界》在百万玩家中切出 4 人副本与 1v1 决斗）；② **空间自然隔离**（16–32 人 FPS 地图划分大量独立房间与通道，令单场交火只聚焦于房内 2–3 人）。
-
-### 2.3 案例解剖：《现代战争 2》双门小屋（卡罗尔 vs. 戴夫）与高致命性定律
-- **机制放大**：卡罗尔守双门小屋，视线断开 → 底层“守门 A vs. 门 B”猜硬币在模糊边界下炸裂成多维读心：
-  - *留守*：死守近门 | 计时判读戴夫未出现后切防另一门（**时间即情报**）| 来回扫视两门（快发现但降准度）| 屋内移动躲枪（降准度 + **暴露脚步声**）。
-  - *冲出*：若撞见戴夫 → **心理战立刻结束**，胜负由戴夫是否提前预瞄该门决定；若未撞见 → 绕背偷袭（克慢速推进，怕快速穿屋回头反杀）或彻底撤退（克慢推，怕被识破远距离架枪）。
-- **高致命性定律（The Lethality Law）**：
-  - **高致命性（1–2 枪毙命）**：绕背偷袭在对手转身前即击杀 → 决定胜负的关键抉择发生在**视线受阻之时**（存在关键隐藏信息 → 催生极深**心理战**）。
-  - **低致命性（25 枪才死）**：先手偷袭无关痛痒 → 视线外的计谋贬值 → 对抗转移到照面后的持续瞄准与躲避（纯操作技巧强，**心理战极弱**）。
+### 1.4 Pure vs. Mixed Strategies
+Games with zero pure Nash equilibria still possess a **mixed-strategy Nash equilibrium**: randomizing moves at exact probabilities so the opponent cannot exploit any bias.
+- **Soccer Penalty Kick Empirical Case** (125 mph shot, ~0.2 s flight time, forcing the goalkeeper to dive early = asymmetric Matching Pennies):
+  - Kicking to the natural/strong side: **63.6%** goal rate when guessed right / **94.4%** when guessed wrong; kicking to the weak side: **89.3%** when guessed wrong / **43.7%** when guessed right.
+  - *Precondition*: Scoring on the strong side when guessed right (63.6%) must stay lower than scoring on the weak side when guessed wrong (89.3%); otherwise, always kicking strong degenerates into a pure Nash equilibrium.
+  - *Optimal Mix*: Kick strong side **59.7%** of the time and weak side **40.3%** → regardless of which way the goalkeeper dives, expected scoring probability holds steady at **74.0%** (if the kicker greedily favors the strong side at 65%, the goalkeeper can dive strong every time and cut the scoring rate to **72.6%**). Real-world league statistics confirm that human players intuitively converge near this mathematical optimum.
+- **Math-Free Intuition Rule**: **At a mixed-strategy Nash equilibrium, the expected payoffs of all viable options are strictly equal.** Use this directly as a tuning check for asymmetric options.
 
 ---
 
-## 3. 破坏性玩家行为（Destructive Player Behavior）
+## 2. Yomi (Mind-Games)
 
-单人游戏里“跳桌”只影响自己；结构紧凑的多人游戏里，一个搞事玩家会瞬间击碎全场体验。两大根源：
+### 2.1 Definition & Architecture
+- **Yomi** (borrowed by fighting-game designer David Sirlin from the Japanese term for "reading" the opponent's mind): securing an **advantage beyond pure game-theoretic mathematics** by anticipating opponent intent, bluffing, and laying traps.
+- Rock-Paper-Scissors and Matching Pennies are merely the bare skeleton — pure coin-flipping is not engaging. What truly ignites emotion are the **Fuzzy Boundaries** layered atop the skeleton, allowing a human brain rich in geometry, spatial intuition, emotion, and interpersonal insight to beat raw math.
 
-### 3.1 目标分歧（Divergent Goals）与蓄意破坏（Griefing）
-- **软分歧**：《使命召唤》夺旗模式因永久记录个人击杀数（K/D），诱导部分玩家抛弃旗帜专刷人头。
-- **硬分歧**：《求生之路》独行侠丢下 3 名队友狂奔冲关；中途挂机或掉线退局。
-- **蓄意破坏（Griefing）**：以毁掉他人体验为乐（堵出生门、击杀队友、《魔兽世界》给跳水队友套水上行走摔死对方）。匿名 + 零离场成本剥离了现实社交约束。
-- **6 项设计对策**：
-  1. **对齐官方目标与内在爽点**：让赢下真实局内目标成为获取荣誉、数据与刺激的最佳途径；
-  2. **扩大团队规模稀释破坏**：2 人队少 1 人崩盘，12 人队则可承受；
-  3. **无缝 AI 托管与中途补位**（《求生之路》玩家离场立刻由 AI 接管，直到新玩家无缝顶入）；
-  4. **物理/机制级硬防御**：出生点设多出口防堵门、安全区免疫怪物防拖怪屠城；
-  5. **用“破坏者乐趣 × 受害者损失”矩阵排优先级**：狠治“高乐趣 × 高伤害”恶行；对“零乐趣/低伤害”特例（如 RTS 强退相当于送对手赢）不必为防呆阉割核心设计；
-  6. **兜底执法层**：投票踢人（虽伤心流）与管理员/客服巡查作为最后防线。
+### 2.2 The 5 Fuzzy Boundaries That Generate Yomi
+1. **Continuous Strategy Blending (Fluid Strategy Space)**: Replace rigid discrete binary picks with infinitely tunable blends. Example: in *StarCraft II*, Terran can glide smoothly between `15 Marines + 1 Siege Tank` and `8 Marines + 5 Siege Tanks`, forcing Zerg to estimate the lowest-cost `Baneling + Mutalisk` counter-ratio on the fly → **pushes the skill ceiling toward infinity**.
+2. **Context-Shifting Complex Payoffs**: True payoffs shift dramatically with match state and cannot be reduced to neat integers, forcing players not only to estimate payoffs, but to anticipate *how the opponent will misestimate them*.
+   - *Five Contextual Multipliers in StarCraft II*: (1) **Cost asymmetry** (trading cheap Marines for expensive Mutalisks is hugely profitable); (2) **Strategic stakes** (Siege Tanks sieged outside a main base vs. a mid-map skirmish); (3) **Spatial formation** (splitting Marines counters Banelings yet invites Mutalisks; clumping does the reverse); (4) **Critical-mass inversion** (a massive Marine force guns down a few Banelings before contact; a large Mutalisk flock deletes a handful of Marines with zero losses); (5) **Player specialization bias & emotional interference** (panicking after losing an expansion, or greedily chasing Mutalisks and abandoning Siege Tanks — top players compete not only on logic, but on **emotional self-control**).
+3. **Psychological Randomness (Humans Cannot Generate True Randomness)**: Even a \$50,000 World Rock-Paper-Scissors Championship remains a game of skill because the human brain is full of probabilistic biases (over-alternating 0/1 sequences, resisting consecutive repeats). Sharp players read tiny tendencies like 35% vs. 33.3% and punish them.
+4. **Information Acquisition / Denial / Deception**:
+   - **Information Acquisition**: scouts, teammate callouts, listening for footsteps, heartbeat sensors, Terran Scanner Sweep;
+   - **Information Denial**: sniping scouts, smoke grenades, jammers, concealing pocket strategies early in a tournament (metagame secrecy);
+   - **Information Deception**: explicit abilities (hallucinated units) + **emergent deception via ordinary mechanics** (opening a door while vaulting through a window; deliberately building a Starport inside enemy scouting vision to bait anti-air overinvestment);
+   - **Multi-Layered Bluffing**: pretending not to know information you already hold, or feigning a read on the opponent — impossible to hard-code reliably, yet naturally emergent from rich foundational information tools.
+5. **≤4-Player Local Engagement Isolation (Cognitive Cap)**: Modeling the minds of 2–3 opponents already taxes working memory; **beyond ~4 active opponents, Yomi breaks down**, collapsing into pure mechanical reaction.
+   - **Solutions for Large-Scale Multiplayer**: (1) **Hard isolation** (*World of Warcraft* carves 4-player dungeons and 1v1 duels out of millions of players); (2) **Natural spatial isolation** (16–32-player FPS maps subdivide combat into distinct rooms and corridors so any single firefight focuses on only 2–3 players).
 
-### 3.2 技巧差异（Skill Disparity）
-本质是目标分歧的特例：新手想低压力学习，老手要高强度竞技 → 催生辱骂新手、老手无聊与挫败。
-- **5 项设计对策**：
-  1. **压低技巧门槛与优雅引导**；
-  2. **水平匹配算法（Matchmaking）**；
-  3. **结构化单人缓冲期**（《魔兽世界》前几小时单人任务熟悉操作后再进组队副本）；
-  4. **情境实时提示**（《求生之路》实时标注“解救被压制队友”，让枪法差的新手也能发挥战术价值）；
-  5. **解耦强连带失败——“只分享胜利，不分担失败”**：天真的合作设计假设全员默契高水平，一进野队就崩盘；*《光环：致远星》* 团队模式允许个人独立作战，又自然在局部汇合成 2v1/3v1 小配合——**多人系统必须按“经得起混乱、掉线与水平参差”的标准工程化设计**。
+### 2.3 Case Study: *Call of Duty: Modern Warfare 2* Two-Door Shack (Carol vs. Dave) & the High-Lethality Law
+- **Mechanical Amplification**: Carol holds a two-door shack after line of sight breaks → the underlying "watch Door A vs. Door B" Matching Pennies skeleton explodes through fuzzy boundaries into multi-dimensional mind-games:
+  - *Stay inside*: hard-hold the near door | read elapsed time and switch doors once Dave fails to appear (**time itself is information**) | sweep aim back and forth between both doors (faster spotting at the cost of accuracy) | strafe indoors to dodge shots (lower accuracy + **gives away footsteps**).
+  - *Push out*: if Carol collides with Dave → **Yomi ends immediately**, and the duel hinges on whether Dave pre-aimed that doorway; if not → flank behind him (beats a slow push, loses to a fast push-through-and-turn) or disengage completely (beats a slow push, loses if read and picked off from afar).
+- **The High-Lethality Law (Matching Lethality / TTK)**:
+  - **High Lethality / Low TTK (1–2 shots to kill)**: A rear ambush kills the opponent before they can turn around → decisive choices occur **while line of sight is broken** (critical hidden information exists → breeds deep **Yomi**).
+  - **Low Lethality / High TTK (25 shots to kill)**: First-strike ambushes barely dent the target → off-screen scheming loses value → combat shifts to sustained aiming and dodging after visual contact (strong pure mechanical skill, **minimal Yomi**). Tune lethality (TTK) to match the desired balance of Yomi vs. mechanical execution.
+
+---
+
+## 3. Destructive Player Behavior
+
+In single-player games, "desk-jumping" affects only the player doing it; in tightly coupled multiplayer games, one disruptive player can shatter the experience for everyone. Two primary root causes:
+
+### 3.1 Goal Divergence & Griefing
+- **Soft Divergence**: *Call of Duty*'s Capture the Flag permanently records personal K/D ratio, tempting players to ignore the flag and farm kills.
+- **Hard Divergence**: A lone wolf in *Left 4 Dead* sprints ahead and abandons three teammates; mid-match AFK players or disconnects.
+- **Griefing**: Taking pleasure in ruining others' experience (blocking spawn doorways, team-killing, casting Water Walking on a diving teammate in *World of Warcraft* so they die on impact). Anonymity + zero exit cost strip away real-world social restraints.
+- **6 Design Countermeasures**:
+  1. **Align official objectives with intrinsic gratification**: make winning the real match objective the best path to prestige, stats, and excitement;
+  2. **Increase team size to dilute disruption**: losing 1 player breaks a 2-player squad, whereas a 12-player team can absorb it;
+  3. **Seamless AI takeover & drop-in backfill** (*Left 4 Dead* hands control to an AI bot the instant a player leaves until a new human seamlessly takes over);
+  4. **Physical/mechanical hard defenses**: provide multiple spawn exits to prevent door-blocking; grant safe zones monster immunity to stop mob-kiting massacres;
+  5. **Prioritize via the "Griefer Fun × Victim Cost" matrix**: crush "high-fun × high-damage" exploits decisively; avoid crippling core mechanics over "zero-fun / low-damage" edge cases (e.g., rage-quitting an RTS simply hands the opponent a win);
+  6. **Fallback enforcement layer**: vote-kicking (even though it disrupts flow) and active admin/GM moderation as a last resort.
+
+### 3.2 Skill Disparity
+Fundamentally a special case of Goal Divergence: novices want low-pressure learning while veterans crave high-intensity competition → spawns rookie harassment, veteran boredom, and frustration.
+- **5 Design Countermeasures**:
+  1. **Lower the skill floor with graceful onboarding**;
+  2. **Skill-based Matchmaking**;
+  3. **Structured solo buffer period** (*World of Warcraft* opens with several hours of solo quests so players master controls before entering group dungeons);
+  4. **Real-time contextual prompts** (*Left 4 Dead* highlights "Rescue pinned teammate" in real time, letting poor-aim novices deliver high tactical value);
+  5. **Decouple tightly coupled failure — "Share Victories, Don't Share Failure"**: naive co-op designs assume synchronized high-skill squads and collapse in pickup lobbies; *Halo: Reach* team modes let individuals fight effectively alone while naturally converging into organic 2v1/3v1 local teamwork — **multiplayer systems must be engineered to survive chaos, disconnects, and uneven skill**.

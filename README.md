@@ -10,7 +10,9 @@
 
 <p>
   <a href="./README.md"><strong>English</strong></a> ·
-  <a href="./README.zh-CN.md"><strong>简体中文</strong></a>
+  <a href="./README.zh-CN.md"><strong>简体中文</strong></a> ·
+  <a href="./skills/experience-engine/SKILL.md">Skill Core (EN)</a> ·
+  <a href="./docs/zh-CN/README.md">中文手册</a>
 </p>
 
 <p>
@@ -98,7 +100,7 @@ Why? Because coding agents are trained to be *helpful coders*, not *disciplined 
 Every time `experience-engine` activates, your agent is bound by five mandatory engineering rules:
 1. **Anchor Every Verdict in Emotion** — Trace every mechanic or numeric edit to the exact **Human Value** shifted, emotion triggered, and impact on **Flow**.
 2. **Expose Explicit Tradeoffs** — No free lunches. Every recommendation must declare its hidden tax (cognitive load, dev cost, balance coupling, fictional friction, or team politics).
-3. **Preserve Canonical Bilingual Terminology** — Uses exact industry concepts inline (e.g., *Emergent Elegance*, *Emotional Misattribution*, *Yomi*, *Value Curve*, *Dependency Stack*, *Premature Production*).
+3. **Language-Adaptive Canonical Terminology** — English-core skill with bilingual auto-triggers: replies in pure canonical English for English prompts (zero Chinese leakage), or fluent Chinese with English originals inline for Chinese prompts (e.g., *Emergent Elegance*, *Emotional Misattribution*, *Yomi*, *Value Curve*, *Dependency Stack*, *Premature Production*).
 4. **Separate Feeling from Confabulation** — Applies the **Emotional Black Box** rule when reading user/tester feedback: trust *what* players felt, distrust *why* they claim they felt it.
 5. **Map ≠ Territory** — Treats every design principle as a falsifiable hypothesis and ends with the **cheapest, fastest greybox or playtest verification step**.
 
@@ -203,7 +205,7 @@ git clone https://github.com/Justin-sky/experience-engine-skill.git; .\experienc
 
 ## 🤝 Contributing & Roadmap
 
-- [ ] Pure-English mirror of `references/01..10.md` for direct human reading alongside the bilingual edition
+- [x] Pure-English canonical skill core ([`skills/experience-engine/`](./skills/experience-engine/SKILL.md) & `references/01..10.md`) with full Chinese companion playbooks in [`docs/zh-CN/`](./docs/zh-CN/README.md)
 - [ ] Engine-specific diagnostic add-ons (Unity / Godot / Unreal greybox & telemetry templates)
 - [ ] Community-contributed real indie game postmortems evaluated through the Experience Engine rubric
 
